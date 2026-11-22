@@ -101,13 +101,27 @@
   .hero .delta.down { background: #FDECEC; color: var(--red-ink); }
   .hero .delta.flat { background: rgba(255, 255, 255, .22); color: #fff; }
 
-  .kpi { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
-  .kpi .kh { display: flex; align-items: center; gap: 11px; min-width: 0; }
-  .kpi .ki { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; }
-  .kpi .ki svg { width: 21px; height: 21px; }
-  .kpi .lbl { font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.3; min-width: 0; }
-  .kpi .val { font-size: clamp(22px, 1.75vw, 30px); font-weight: 800; letter-spacing: -.8px; line-height: 1.1; margin-top: auto; overflow-wrap: anywhere; }
-  .kpi .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  /* har bir KPI o'z pastel rangida: --a asosiy rang, --t fon tusi, --b chegara */
+  .k-new      { --a: #3B6FF5; --t: #EEF3FF; --b: #DCE6FF; }
+  .k-payments { --a: #7C5CF5; --t: #F4F0FF; --b: #E6DEFF; }
+  .k-conv     { --a: #12A150; --t: #EBF9F1; --b: #D2F0DF; }
+  .k-arppu    { --a: #E2557F; --t: #FFF0F4; --b: #FBDCE6; }
+  .k-active   { --a: #E09B00; --t: #FFF7E5; --b: #FBE9BE; }
+  .kpi { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px;
+    background: linear-gradient(155deg, var(--t) 0%, #fff 62%); border-color: var(--b); box-shadow: 0 1px 2px rgba(15, 27, 61, .03); }
+  .kpi::after { content: ""; position: absolute; right: -26px; top: -26px; width: 86px; height: 86px; border-radius: 50%; background: var(--t); pointer-events: none; }
+  .kpi > * { position: relative; z-index: 1; }
+  .kpi .kh { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .kpi .ki { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: none; background: #fff; color: var(--a);
+    box-shadow: 0 0 0 1px var(--b), 0 6px 14px -8px var(--a); }
+  .kpi .ki svg { width: 18px; height: 18px; }
+  .kpi .lbl { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; min-width: 0; }
+  .kpi .val { font-size: clamp(24px, 1.7vw, 30px); font-weight: 700; letter-spacing: -.8px; line-height: 1; color: var(--ink); white-space: nowrap;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 5px; }
+  .kpi .val small { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+  .kpi .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: -4px; }
+  .kpi .delta { background: #fff; box-shadow: inset 0 0 0 1px currentColor; padding: 2px 8px; font-size: 12px; }
+  .kpi .delta.up { color: var(--green); } .kpi .delta.down { color: var(--red); } .kpi .delta.flat { color: var(--muted); }
   .delta { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 8px; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
   .delta svg { width: 13px; height: 13px; stroke-width: 2.8; }
   .delta.up { background: var(--green-soft); color: var(--green-ink); }
@@ -265,9 +279,9 @@
     .hero .hv { font-size: 32px; }
     .r-kpi > .kpi { grid-column: span 5; padding: 14px; gap: 8px; }
     .kpi .kh { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .kpi .ki { width: 36px; height: 36px; border-radius: 11px; }
-    .kpi .lbl { font-size: 12.5px; }
-    .kpi .val { font-size: 22px; }
+    .kpi .ki { width: 34px; height: 34px; border-radius: 10px; }
+    .kpi .lbl { font-size: 12px; }
+    .kpi .val { font-size: 24px; }
     .chart { height: 200px; }
     .ch .ci { width: 34px; height: 34px; }
     .ch h2 { font-size: 15px; }
@@ -388,14 +402,14 @@
     </div>
 
     {% for k in d.kpis %}{% if k.key != 'revenue' %}
-    <div class="card kpi">
+    <div class="card kpi k-{{ k.key }}">
       <div class="kh">
-        <span class="ki" style="{% if k.key == 'new' %}background:#EAF0FF;color:#2F6BFF{% elif k.key == 'payments' %}background:#EEF0FF;color:#4F46E5{% elif k.key == 'conv' %}background:#E4F7EA;color:#16A34A{% elif k.key == 'arppu' %}background:#F1EBFF;color:#7C3AED{% else %}background:#FFF5DA;color:#E0A100{% endif %}">
+        <span class="ki">
           <svg class="i"><use href="#i-{% if k.key == 'new' %}users{% elif k.key == 'payments' %}card{% elif k.key == 'conv' %}trend{% elif k.key == 'arppu' %}wallet{% else %}star{% endif %}"/></svg>
         </span>
         <div class="lbl">{{ k.label }}</div>
       </div>
-      <div class="val num">{{ k.value }}</div>
+      <div class="val num">{% if "so'm" in k.value %}{{ k.value|cut:" so'm" }}<small>so'm</small>{% else %}{{ k.value }}{% endif %}</div>
       <div class="meta">
         {% if k.prev is None %}<span>{{ k.note }}</span>
         {% elif k.delta is None %}<span class="delta flat">—</span>
