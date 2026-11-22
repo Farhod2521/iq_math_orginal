@@ -532,6 +532,10 @@ def build_stats(start, end):
         'subjects': subjects,
         'tutors': top_tutors,
         'reg_total': fmt_int(new_users), 'rev_total_short': fmt_short_money(rev['total']) + " so'm",
+        'rev_total_int': fmt_int(round(rev['total'])),
+        'rev_delta': delta(rev['total'], rev_prev['total']),
+        'rev_prev_short': fmt_short_money(rev_prev['total']),
+        'rev_count': fmt_int(rev['count']),
         'engagement': engagement,
         'heat': heat, 'heat_max': heat_max, 'weekdays': WEEKDAYS,
         'recent': recent,
@@ -635,4 +639,6 @@ def market_stats_view(request):
         },
         'presets': PRESETS,
         'preset': preset,
+        'preset_label': (f"So'nggi {dict(PRESETS)[preset]}" if preset and preset != '1' else 'Bugun')
+                        if preset else 'Tanlangan davr',
     })

@@ -4,202 +4,298 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Marketing statistikasi · IQMath</title>
+<title>Platforma statistikasi · IQMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light only;
-    --page: #F3F6FB; --card: #FFFFFF; --soft: #F6F8FC; --soft-2: #EEF2F9;
+    --page: #F2F6FD; --card: #FFFFFF; --soft: #F5F8FD; --soft-2: #EDF2FA;
     --ink: #0F1B3D; --ink-2: #4B5675; --muted: #8A93AD;
-    --line: #E7ECF5; --grid: #EEF1F7;
+    --line: #E6ECF6; --grid: #EEF1F7;
     --blue: #1D5BF0; --blue-2: #2F6BFF; --blue-soft: #E9F0FF; --navy: #16307A;
-    --green: #16A34A; --green-soft: #E6F7EC; --green-ink: #15803D;
-    --amber: #F59E0B; --amber-soft: #FFF5DD;
+    --green: #16A34A; --green-soft: #E4F7EA; --green-ink: #15803D;
+    --amber: #F5B400; --amber-soft: #FFF5DA;
     --red: #EF4444; --red-soft: #FDECEC; --red-ink: #C02626;
     --violet: #7C3AED; --violet-soft: #F1EBFF;
-    --cyan: #0EA5E9;
-    --shadow: 0 1px 2px rgba(15, 27, 61, .04), 0 10px 28px -18px rgba(15, 27, 61, .28);
-    --q0: #EEF2F9; --q1: #D9E6FF; --q2: #B5CDFF; --q3: #85ABFF; --q4: #5585FA; --q5: #2F63EC; --q6: #1C45C2;
+    --shadow: 0 1px 2px rgba(15, 27, 61, .04), 0 12px 30px -20px rgba(15, 27, 61, .30);
+    --r: 20px;
+    --hero: url("{% include 'marketing/_hero_bg.txt' %}");
+    --q0: #EEF2F9; --q1: #DCE7FF; --q2: #BBD0FF; --q3: #8DB0FF; --q4: #5B8AFA; --q5: #2F63EC; --q6: #1C45C2;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--page); color: var(--ink); font: 13.5px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body {
+    background: radial-gradient(1100px 520px at 12% -8%, #E3ECFF 0%, transparent 60%), var(--page);
+    color: var(--ink); font: 13.5px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
   a { color: inherit; text-decoration: none; }
   svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .num { font-variant-numeric: tabular-nums; }
 
-  .wrap { max-width: 1560px; margin: 0 auto; padding: 18px 24px 36px; }
+  .wrap { max-width: 1600px; margin: 0 auto; padding: 20px 24px 36px; }
 
   /* ── header ── */
-  .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  .brand { display: flex; align-items: center; gap: 10px; padding-right: 18px; border-right: 1px solid var(--line); }
-  .brand .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-    background: linear-gradient(135deg, #3B6CFF, #5B3BF5); color: #fff; box-shadow: 0 8px 18px -8px #3B6CFF; }
-  .brand .logo svg { width: 22px; height: 22px; }
-  .brand b { font-size: 22px; font-weight: 800; letter-spacing: -.5px; color: var(--navy); }
-  .title { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; flex: 1 1 240px; }
-  .title > div { min-width: 0; }
-  .title p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .title .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); }
-  .title h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
-  .title p { margin: 0; color: var(--muted); font-size: 12.5px; }
-  .seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; box-shadow: var(--shadow); }
-  .seg a { padding: 7px 11px; border-radius: 9px; font-weight: 600; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
-  .seg a:hover { background: var(--soft); color: var(--ink); }
-  .seg a.on { background: linear-gradient(135deg, var(--blue-2), var(--blue)); color: #fff; box-shadow: 0 6px 14px -6px var(--blue); }
-  .range { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 12px; box-shadow: var(--shadow); color: var(--ink-2); }
-  .range input { border: 0; background: transparent; color: var(--ink); font: 600 13px Inter, system-ui, sans-serif; width: 112px; }
-  .range button { height: 32px; border: 0; border-radius: 8px; padding: 0 12px; background: var(--soft-2); color: var(--ink); font: 600 12.5px Inter, sans-serif; cursor: pointer; }
-  .range button:hover { background: var(--blue-soft); color: var(--blue); }
-  .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 12px; font: 600 13.5px Inter, sans-serif; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); white-space: nowrap; }
-  .btn.primary { background: linear-gradient(135deg, #1E40AF, #16307A); border-color: #16307A; color: #fff; box-shadow: 0 10px 20px -10px #16307A; }
-  .btn.primary:hover { filter: brightness(1.12); }
-  .btn.ghost { height: 42px; width: 42px; padding: 0; justify-content: center; color: var(--muted); }
-  .btn.ghost:hover { color: var(--red); border-color: #F5C2C2; }
+  .top { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding-right: 22px; border-right: 1px solid #D9E2F2; }
+  .brand .logo { display: flex; align-items: flex-end; gap: 3px; height: 30px; }
+  .brand .logo i { display: block; width: 7px; border-radius: 3px; background: linear-gradient(180deg, #3B7BFF, #1D4ED8); }
+  .brand b { font-size: 26px; font-weight: 800; letter-spacing: -.8px; color: #1D4ED8; }
+  .title { flex: 1 1 260px; min-width: 0; }
+  .title h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.4px; line-height: 1.2; }
+  .title p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .ctrls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .dd { position: relative; }
+  .dd > summary { list-style: none; cursor: pointer; }
+  .dd > summary::-webkit-details-marker { display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 16px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+  .chip.primary { background: linear-gradient(135deg, #3B7BFF, #1D5BF0); border-color: transparent; color: #fff; box-shadow: 0 12px 22px -12px #1D5BF0; }
+  .chip.primary:hover { filter: brightness(1.08); }
+  .chip.icon { width: 44px; padding: 0; justify-content: center; color: var(--ink-2); }
+  .chip.icon:hover { color: var(--blue); }
+  .chip.icon.out:hover { color: var(--red); }
+  .chip .car { width: 15px; height: 15px; opacity: .8; transition: transform .15s; }
+  .dd[open] .chip .car { transform: rotate(180deg); }
+  .menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 220px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px -20px rgba(15, 27, 61, .35); padding: 8px; }
+  .menu a { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px; font-weight: 600; color: var(--ink-2); }
+  .menu a:hover { background: var(--soft); color: var(--ink); }
+  .menu a.on { background: var(--blue-soft); color: var(--blue); }
+  .menu a.on::after { content: "✓"; font-weight: 800; }
+  .menu form { display: grid; gap: 10px; padding: 6px; }
+  .menu label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .menu input { height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font: 600 13.5px Inter, system-ui, sans-serif; color: var(--ink); background: var(--soft); width: 100%; }
+  .menu button { height: 40px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #3B7BFF, #1D5BF0); color: #fff; font: 700 13.5px Inter, sans-serif; cursor: pointer; }
+  .menu.left { left: 0; right: auto; }
 
   /* ── cards ── */
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
-  .ch { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-  .ch .ci { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); flex: none; }
-  .ch .ci svg { width: 17px; height: 17px; }
-  .ch h2 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -.1px; }
-  .ch p { margin: 1px 0 0; color: var(--muted); font-size: 12px; }
-  .ch .sp { margin-left: auto; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  .card { container-type: inline-size; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 20px; min-width: 0; }
+  .ch { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .ch .ci { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); flex: none; }
+  .ch .ci svg { width: 19px; height: 19px; }
+  .ch .tt { flex: 1 1 160px; min-width: 0; }
+  .ch h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; line-height: 1.25; }
+  .ch p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
   .pill.blue { background: var(--blue-soft); color: var(--blue); }
   .pill.green { background: var(--green-soft); color: var(--green-ink); }
-  .pill svg { width: 15px; height: 15px; }
+  .pill svg { width: 16px; height: 16px; }
 
-  .row { display: grid; gap: 14px; margin-bottom: 14px; }
-  .r-kpi { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .r-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .r-5 { grid-template-columns: 1.3fr 1.05fr 1.1fr 1.1fr 1.2fr; }
-  .r-4 { grid-template-columns: 1.15fr 1.1fr 1fr 1fr; }
-  .r-b { grid-template-columns: 1fr 1.45fr; }
+  .row { display: grid; gap: 16px; margin-bottom: 16px; }
 
   /* ── KPI ── */
-  .kpi { display: flex; gap: 12px; padding: 16px; }
-  .kpi .ki { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .r-kpi { grid-template-columns: minmax(0, 2.15fr) repeat(5, minmax(0, 1fr)); }
+  .hero { position: relative; overflow: hidden; border: 0; color: #fff; padding: 26px 28px; min-height: 178px;
+    background: linear-gradient(90deg, #1E5BF2 0%, rgba(30, 91, 242, .92) 38%, rgba(30, 91, 242, .15) 70%, rgba(30, 91, 242, 0) 100%),
+      var(--hero) right center / cover no-repeat, #1E5BF2;
+    box-shadow: 0 22px 40px -22px #1D4ED8; display: flex; flex-direction: column; justify-content: center; }
+  .hero .hv { font-size: clamp(30px, 2.9vw, 46px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.05; }
+  .hero .hl { font-size: 15px; font-weight: 500; opacity: .92; margin-top: 4px; }
+  .hero .hm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: rgba(255, 255, 255, .9); }
+  .hero .hb { max-width: 62%; position: relative; }
+  .hero .delta.up { background: #E4F7EA; color: var(--green-ink); }
+  .hero .delta.down { background: #FDECEC; color: var(--red-ink); }
+  .hero .delta.flat { background: rgba(255, 255, 255, .22); color: #fff; }
+
+  .kpi { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+  .kpi .kh { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .kpi .ki { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; }
   .kpi .ki svg { width: 21px; height: 21px; }
-  .kpi .lbl { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; }
-  .kpi .val { font-size: clamp(18px, 1.45vw, 25px); font-weight: 800; letter-spacing: -.6px; margin: 2px 0 6px; white-space: nowrap; }
-  .kpi .meta span { white-space: nowrap; }
-  .kpi .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
-  .kpi .body { min-width: 0; }
-  .delta { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 7px; font-weight: 700; font-size: 11.5px; }
+  .kpi .lbl { font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.3; min-width: 0; }
+  .kpi .val { font-size: clamp(22px, 1.75vw, 30px); font-weight: 800; letter-spacing: -.8px; line-height: 1.1; margin-top: auto; overflow-wrap: anywhere; }
+  .kpi .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .delta { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 8px; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  .delta svg { width: 13px; height: 13px; stroke-width: 2.8; }
   .delta.up { background: var(--green-soft); color: var(--green-ink); }
   .delta.down { background: var(--red-soft); color: var(--red-ink); }
   .delta.flat { background: var(--soft-2); color: var(--muted); }
-  .kpi.hero { background: linear-gradient(135deg, #2F6BFF 0%, #1D4ED8 55%, #1E3A8A 100%); border: 0; color: #fff; box-shadow: 0 18px 34px -18px #1D4ED8; }
-  .kpi.hero .lbl, .kpi.hero .meta { color: rgba(255, 255, 255, .82); }
-  .kpi.hero .ki { background: rgba(255, 255, 255, .16); color: #fff; }
-  .kpi.hero .delta { background: rgba(255, 255, 255, .2); color: #fff; }
 
   /* ── charts ── */
-  .chart { position: relative; height: 210px; }
-  .donut-wrap { display: flex; align-items: center; gap: 12px; }
-  .donut { position: relative; width: 96px; height: 96px; flex: none; }
-  .donut .c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
-  .donut .c b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
-  .donut .c span { font-size: 11px; color: var(--muted); }
-  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; flex: 1; min-width: 0; }
-  .legend li { display: grid; grid-template-columns: 9px 1fr auto; gap: 7px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
-  .legend .d { width: 9px; height: 9px; border-radius: 50%; }
-  .legend .p { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .legend .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart { position: relative; height: 230px; }
 
-  /* ── funnel ── */
-  .fn { display: grid; gap: 9px; }
-  .fs { display: grid; grid-template-columns: 22px minmax(110px, 140px) 1fr; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
-  .fs svg { width: 16px; height: 16px; color: var(--muted); }
-  .fs .tr { position: relative; height: 26px; background: var(--soft); border-radius: 7px; overflow: hidden; }
-  .fs .bar { height: 100%; border-radius: 7px; }
-  .fs .n { position: absolute; left: 10px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 700; font-size: 12px; color: var(--ink); }
-  .fs .n.inv { color: #fff; }
-  .fs .p { position: absolute; right: 9px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
-  .fs .p.inv { color: rgba(255,255,255,.9); }
+  /* ── row 3 ── */
+  .r-5 { grid-template-columns: 1.3fr 1.05fr 1.15fr 1.15fr 1.25fr; }
 
-  /* ── tiles ── */
+  .funnel { display: flex; align-items: center; gap: 16px; }
+  .fshape { flex: none; width: 150px; display: grid; gap: 2px;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%); }
+  .fshape div { height: 32px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; }
+  .flist { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; flex: 1; min-width: 0; }
+  .flist li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+  .flist .d, .legend .d { width: 10px; height: 10px; border-radius: 50%; }
+  .flist .p { font-weight: 700; color: var(--ink); }
+
   .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .tile { background: var(--soft); border-radius: 13px; padding: 11px 12px; display: flex; gap: 10px; align-items: flex-start; }
-  .tile .ti { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; color: #fff; }
-  .tile .ti svg { width: 16px; height: 16px; stroke-width: 2.6; }
-  .tile span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.3; }
-  .tile b { display: block; font-size: 19px; font-weight: 800; margin-top: 2px; letter-spacing: -.3px; white-space: nowrap; }
+  .tile { border-radius: 14px; padding: 12px; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px 10px; align-items: center; min-width: 0; }
+  .tile .ti { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; }
+  .tile .ti svg { width: 17px; height: 17px; stroke-width: 2.6; }
+  .tile .tl { font-size: 12px; color: var(--ink-2); line-height: 1.3; min-width: 0; }
+  .tile b { grid-column: 1 / -1; font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; white-space: nowrap; }
+  .t-green { background: #EEFAF2; } .t-blue { background: #EEF3FF; } .t-amber { background: #FFF8E6; } .t-red { background: #FFF0F0; }
 
-  /* ── sources ── */
-  .stack { display: flex; height: 10px; border-radius: 99px; overflow: hidden; gap: 2px; background: var(--soft-2); margin: 2px 0 14px; }
-  .stack div { height: 100%; }
-  .src li { grid-template-columns: 9px 1fr auto 44px; }
-  .src .v { font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .src .p { font-weight: 500; color: var(--muted); text-align: right; }
+  .donut-wrap { display: flex; align-items: center; gap: 16px; }
+  .donut { position: relative; width: 116px; height: 116px; flex: none; }
+  .donut .c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+  .donut .c b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.4px; line-height: 1.1; }
+  .donut .c span { font-size: 12px; color: var(--muted); }
+  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; flex: 1; min-width: 0; }
+  .legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-2); }
+  .legend .p { font-weight: 700; color: var(--ink); }
 
-  /* ── regions / subjects ── */
-  .tbl-h { display: grid; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-  .rg { display: grid; grid-template-columns: 18px minmax(90px, 1.1fr) 1fr 48px 52px; gap: 8px; align-items: center; font-size: 12.5px; padding: 5px 0; }
-  .rg .i { color: var(--muted); }
-  .rg .l { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rg .t { height: 6px; background: var(--soft-2); border-radius: 99px; overflow: hidden; }
-  .rg .t div { height: 100%; background: linear-gradient(90deg, #2F6BFF, #1D4ED8); border-radius: 99px; }
-  .rg .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .rg .g { text-align: right; font-weight: 600; font-size: 11.5px; color: var(--green-ink); }
-  .rg .g.zero { color: var(--muted); }
-  .sb { display: grid; grid-template-columns: minmax(90px, 120px) 1fr 44px; gap: 10px; align-items: center; font-size: 12.5px; padding: 6px 0; }
-  .sb .l { text-align: right; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sb .t { height: 12px; background: var(--soft); border-radius: 99px; overflow: hidden; }
-  .sb .t div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #8B5CF6, #6D28D9); }
-  .sb .v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .src { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .src li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: center; font-size: 13px; color: var(--ink-2); padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .src li:last-child { border-bottom: 0; }
+  .src .d { width: 10px; height: 10px; border-radius: 50%; }
+  .src .v { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .src .p { color: var(--muted); text-align: right; font-weight: 500; }
+  .src-total { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--green-soft); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--green-ink); }
+  .src-total b { font-weight: 800; }
 
-  /* ── heatmap ── */
-  .heat { display: grid; grid-template-columns: 22px repeat(24, minmax(0, 1fr)); gap: 3px; font-size: 10px; }
-  .heat .d { color: var(--muted); display: flex; align-items: center; font-weight: 600; }
+  /* ── row 4 ── */
+  .r-4 { grid-template-columns: 1.2fr 1.2fr 1fr 1fr; }
+  .rg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 1fr) 50px 44px; gap: 10px; align-items: center; font-size: 13px; padding: 7px 0; }
+  .rg .l { font-weight: 600; min-width: 0; }
+  .rg .t, .sb .t { height: 10px; background: var(--soft-2); border-radius: 99px; overflow: hidden; }
+  .rg .t div { height: 100%; background: linear-gradient(90deg, #8DB0FF, #2F6BFF); border-radius: 99px; }
+  .rg .v { text-align: right; font-weight: 700; }
+  .rg .g { text-align: right; font-weight: 600; font-size: 12px; color: var(--muted); }
+
+  .heat { display: grid; grid-template-columns: 26px repeat(24, minmax(0, 1fr)); gap: 3px; font-size: 10.5px; }
+  .heat .d { color: var(--ink-2); display: flex; align-items: center; font-weight: 600; }
   .heat .cell { aspect-ratio: 1; border-radius: 3px; background: var(--q0); }
-  .heat .cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
-  .scale { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); }
-  .scale i { width: 12px; height: 9px; border-radius: 2px; display: inline-block; }
+  .heat .ax { grid-column: span 3; color: var(--muted); font-size: 10px; padding-top: 4px; white-space: nowrap; }
+  .scale { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+  .scale i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
 
-  /* ── coupons ── */
-  .kv { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 13px; color: var(--ink-2); }
+  .sb { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(60px, 1.2fr) 40px; gap: 12px; align-items: center; font-size: 13px; padding: 7px 0; }
+  .sb .gl { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--violet-soft); color: var(--violet); font: 700 15px "Times New Roman", serif; }
+  .sb .l { font-weight: 600; min-width: 0; }
+  .sb .t div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #A5B8FF, #2F6BFF); }
+  .sb .v { font-weight: 700; text-align: right; }
+
+  .kv { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--grid); font-size: 13.5px; color: var(--ink-2); }
   .kv:last-child { border-bottom: 0; }
-  .kv svg { width: 17px; height: 17px; color: var(--muted); }
-  .kv b { margin-left: auto; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kv .ki { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--soft); color: var(--ink-2); }
+  .kv .ki svg { width: 17px; height: 17px; }
+  .kv span { flex: 1; min-width: 0; }
+  .kv b { color: var(--ink); font-weight: 800; white-space: nowrap; }
 
   /* ── tables ── */
+  .r-b { grid-template-columns: 1fr 1.5fr; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 8px 10px; background: var(--soft); white-space: nowrap; }
-  th:first-child { border-radius: 9px 0 0 9px; } th:last-child { border-radius: 0 9px 9px 0; }
-  td { padding: 9px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 9px 10px; background: var(--soft); white-space: nowrap; }
+  th:first-child { border-radius: 10px 0 0 10px; } th:last-child { border-radius: 0 10px 10px 0; }
+  td { padding: 10px; border-bottom: 1px solid var(--grid); }
   tr:last-child td { border-bottom: 0; }
-  tbody tr:hover td { background: #FAFBFE; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
   td.b { font-weight: 700; }
-  .tw { overflow-x: auto; }
-  .medal { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 800; color: var(--ink-2); }
+  .medal { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 800; color: var(--ink-2); background: var(--soft-2); }
   .medal.m1 { background: linear-gradient(135deg, #FFD54A, #F5A300); color: #5A3B00; }
   .medal.m2 { background: linear-gradient(135deg, #E6EBF3, #B8C2D3); color: #2F3A4E; }
   .medal.m3 { background: linear-gradient(135deg, #F7C08A, #D9803A); color: #4A2400; }
-  .gw { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
-  .gw i { width: 20px; height: 20px; border-radius: 6px; display: inline-grid; place-items: center; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; }
-  .link { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); font-weight: 600; font-size: 12.5px; }
-  .link svg { width: 15px; height: 15px; }
-  .empty { color: var(--muted); text-align: center; padding: 22px 0; font-size: 12.5px; }
-  .foot { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 18px; }
+  .gw { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
+  .gw i { width: 22px; height: 22px; border-radius: 7px; display: inline-grid; place-items: center; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .empty { color: var(--muted); text-align: center; padding: 24px 0; font-size: 13px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
 
-  @media (max-width: 1400px) {
-    .r-kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @container (max-width: 330px) {
+    .fshape { width: 116px; }
+    .fshape div { height: 28px; font-size: 12.5px; }
+    .flist { gap: 7px; }
+    .flist li { font-size: 12px; }
+  }
+  @container (max-width: 300px) {
+    .donut-wrap { flex-direction: column; align-items: stretch; gap: 14px; }
+    .donut { margin: 0 auto; }
+    .tile b { font-size: 21px; }
+  }
+  @container (max-width: 190px) {
+    .tiles { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ── responsive ── */
+  @media (max-width: 1440px) {
+    .r-kpi { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .r-kpi > .hero { grid-column: span 10; }
+    .r-kpi > .kpi { grid-column: span 2; }
     .r-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .r-5 > :nth-child(1), .r-5 > :nth-child(2) { grid-column: span 3; }
     .r-5 > :nth-child(n+3) { grid-column: span 2; }
     .r-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero .hb { max-width: 55%; }
+  }
+  @media (max-width: 1100px) {
+    .r-5 > * { grid-column: span 3 !important; }
+    .r-5 > :last-child { grid-column: span 6 !important; }
+    .r-b { grid-template-columns: 1fr; }
   }
   @media (max-width: 900px) {
-    .wrap { padding: 14px 16px 28px; }
+    .wrap { padding: 16px 16px 28px; }
     .brand { border-right: 0; padding-right: 0; }
-    .r-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .r-2, .r-4, .r-b { grid-template-columns: 1fr; }
+    .title { flex-basis: 100%; order: 3; }
+    .ctrls { order: 2; margin-left: auto; }
+    .r-2, .r-4 { grid-template-columns: minmax(0, 1fr); }
     .r-5 > * { grid-column: span 6 !important; }
-    .kpi .val { font-size: 21px; }
+    .r-kpi > .kpi { grid-column: span 5; }
+    .r-kpi > .kpi:last-child { grid-column: span 10; }
+  }
+  @media (max-width: 640px) {
+    .row { gap: 12px; margin-bottom: 12px; }
+    .top { gap: 12px; }
+    .brand b { font-size: 22px; }
+    .title h1 { font-size: 19px; }
+    .ctrls { width: 100%; margin-left: 0; order: 4; }
+    .ctrls .dd:first-child { flex: 1 1 100%; }
+    .ctrls .dd:nth-child(2) { flex: 1; min-width: 0; }
+    .ctrls .dd .chip { width: 100%; justify-content: center; }
+    .chip { height: 42px; padding: 0 12px; font-size: 13px; }
+    .chip.icon { width: 42px; }
+    .menu { position: fixed; left: 16px !important; right: 16px !important; top: auto; bottom: 16px; min-width: 0; }
+    .card { padding: 16px; border-radius: 18px; }
+    .hero { padding: 22px 20px; min-height: 168px;
+      background: linear-gradient(90deg, #1E5BF2 0%, rgba(30, 91, 242, .9) 45%, rgba(30, 91, 242, .25) 100%),
+        var(--hero) 78% center / cover no-repeat, #1E5BF2; }
+    .hero .hb { max-width: 100%; }
+    .hero .hv { font-size: 32px; }
+    .r-kpi > .kpi { grid-column: span 5; padding: 14px; gap: 8px; }
+    .kpi .kh { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .kpi .ki { width: 36px; height: 36px; border-radius: 11px; }
+    .kpi .lbl { font-size: 12.5px; }
+    .kpi .val { font-size: 22px; }
+    .chart { height: 200px; }
+    .ch .ci { width: 34px; height: 34px; }
+    .ch h2 { font-size: 15px; }
+    .ch .pill { order: 3; }
+    .fshape { width: 120px; }
+    .donut { width: 104px; height: 104px; }
+    .rg { grid-template-columns: minmax(0, 1fr) minmax(50px, .8fr) 48px 40px; gap: 8px; }
+    .sb { grid-template-columns: 32px minmax(0, 1fr) minmax(50px, 1fr) 36px; gap: 10px; }
+    .sb .gl { width: 32px; height: 32px; }
+    .heat { grid-template-columns: 24px repeat(24, minmax(0, 1fr)); gap: 2px; }
+    .heat .cell { border-radius: 2px; }
+    .heat .ax { font-size: 9px; }
+    /* jadval -> kartochkalar */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 12px 0; border-bottom: 1px solid var(--grid); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { padding: 0; border: 0; width: auto; min-width: 0; }
+    table.stack .m-n { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+    table.stack .m-t { grid-column: 2; grid-row: 1; }
+    table.stack .m-r { grid-column: 3; grid-row: 1; text-align: right; }
+    table.stack .m-s { grid-column: 2; grid-row: 2; text-align: left; }
+    table.stack .m-s2 { grid-column: 3; grid-row: 2; text-align: right; }
+    table.stack .m-s3 { grid-column: 2 / -1; grid-row: 3; }
+  }
+  @media (max-width: 380px) {
+    .funnel { flex-direction: column; align-items: stretch; }
+    .fshape { margin: 0 auto; }
   }
 </style>
 </head>
@@ -207,39 +303,36 @@
 
 <!-- SVG ikonkalar -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M5 7h5M7.5 4.5v5M14 7h5M5.5 16.5l4 4M9.5 16.5l-4 4M14 17h5M14 20h5"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
-  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></symbol>
-  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6M3 10v4c0 1.7 2.7 3 6 3M3 14v4c0 1.7 2.7 3 6 3 1.2 0 2.3-.2 3.2-.5"/><circle cx="17" cy="16" r="5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
-  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
-  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V14M10 20V9M16 20V12M22 20V5M2 20h20"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0"/></symbol>
-  <symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></symbol>
-  <symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
-  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
-  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3"/><path d="M12 3a9 9 0 0 1 9 9h-9V3z"/></symbol>
-  <symbol id="i-device" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="2"/><path d="M6 19h6M9 15v4"/><rect x="17" y="8" width="5" height="11" rx="1.5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-4a2 2 0 0 0 0 4h4v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0"/></symbol>
+  <symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V5"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="2"/><path d="M6 19h6M9 15v4"/><rect x="17" y="8" width="5" height="11" rx="1.5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="i-calgrid" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5V5.5z"/><path d="M12 6v13.5"/></symbol>
   <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/></symbol>
-  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
-  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
 </svg>
 
 {% with d=data %}
@@ -247,52 +340,71 @@
 
   <!-- Header -->
   <header class="top">
-    <div class="brand">
-      <span class="logo"><svg class="i"><use href="#i-logo"/></svg></span>
+    <div class="brand" aria-label="IQMath">
+      <span class="logo" aria-hidden="true"><i style="height:12px"></i><i style="height:20px"></i><i style="height:28px"></i></span>
       <b>IQMath</b>
     </div>
     <div class="title">
-      <span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>
-      <div>
-        <h1>Marketing statistikasi</h1>
-        <p>IQMath ta'lim platformasi bo'yicha marketing va savdo ko'rsatkichlari</p>
-      </div>
+      <h1>Platforma statistikasi</h1>
+      <p>O'quv jarayoni, faollik va natijalar bo'yicha umumiy ko'rsatkichlar</p>
     </div>
-    <nav class="seg" aria-label="Davr">
-      {% for val, label in presets %}<a href="?p={{ val }}" class="{% if preset == val %}on{% endif %}">{{ label }}</a>{% endfor %}
-    </nav>
-    <form class="range" method="get">
-      <svg class="i"><use href="#i-cal"/></svg>
-      <input type="date" name="from" value="{{ d.range.start }}" aria-label="Boshlanish sanasi">
-      <span>–</span>
-      <input type="date" name="to" value="{{ d.range.end }}" aria-label="Tugash sanasi">
-      <button type="submit">Ko'rsatish</button>
-    </form>
-    <a class="btn primary" href="?from={{ d.range.start }}&to={{ d.range.end }}&export=xlsx"><svg class="i"><use href="#i-download"/></svg>Excel (XLSX)</a>
-    <form method="post" style="margin:0">{% csrf_token %}<input type="hidden" name="action" value="logout">
-      <button class="btn ghost" type="submit" title="Chiqish" aria-label="Chiqish"><svg class="i"><use href="#i-logout"/></svg></button></form>
+    <div class="ctrls">
+      <details class="dd">
+        <summary class="chip"><svg class="i"><use href="#i-cal"/></svg><span class="num">{{ d.range.label }}</span></summary>
+        <div class="menu left">
+          <form method="get">
+            <label>Boshlanish<input type="date" name="from" value="{{ d.range.start }}"></label>
+            <label>Tugash<input type="date" name="to" value="{{ d.range.end }}"></label>
+            <button type="submit">Ko'rsatish</button>
+          </form>
+        </div>
+      </details>
+      <details class="dd">
+        <summary class="chip primary"><svg class="i"><use href="#i-chart-bar"/></svg>{{ preset_label }}<svg class="i car"><use href="#i-down"/></svg></summary>
+        <nav class="menu" aria-label="Davr">
+          {% for val, label in presets %}<a href="?p={{ val }}" class="{% if preset == val %}on{% endif %}">{{ label }}</a>{% endfor %}
+        </nav>
+      </details>
+      <a class="chip icon" href="?from={{ d.range.start }}&to={{ d.range.end }}&export=xlsx" aria-label="Excel yuklab olish"><svg class="i"><use href="#i-download"/></svg></a>
+      <form method="post" style="margin:0">{% csrf_token %}<input type="hidden" name="action" value="logout">
+        <button class="chip icon out" type="submit" aria-label="Chiqish" style="cursor:pointer"><svg class="i"><use href="#i-logout"/></svg></button></form>
+    </div>
   </header>
 
   <!-- KPI -->
   <section class="row r-kpi">
-    {% for k in d.kpis %}
-    <div class="card kpi {% if k.key == 'revenue' %}hero{% endif %}" title="{{ k.title }}">
-      <span class="ki" style="{% if k.key == 'new' %}background:#EAF0FF;color:#2F6BFF{% elif k.key == 'payments' %}background:#EAF0FF;color:#1D5BF0{% elif k.key == 'conv' %}background:#E6F7EC;color:#16A34A{% elif k.key == 'arppu' %}background:#F1EBFF;color:#7C3AED{% elif k.key == 'active' %}background:#E6F7EC;color:#16A34A{% endif %}">
-        <svg class="i"><use href="#i-{{ k.icon }}"/></svg>
-      </span>
-      <div class="body">
-        <div class="lbl">{{ k.label }}</div>
-        <div class="val">{{ k.value }}</div>
-        <div class="meta">
-          {% if k.delta is None %}<span class="delta flat">—</span>
-          {% elif k.delta > 0 %}<span class="delta up">▲ +{{ k.delta }}{% if k.delta_unit %} pp{% else %}%{% endif %}</span>
-          {% elif k.delta < 0 %}<span class="delta down">▼ {{ k.delta }}{% if k.delta_unit %} pp{% else %}%{% endif %}</span>
+    <div class="card hero">
+      <div class="hb">
+        <div class="hv num">{{ d.rev_total_int }}</div>
+        <div class="hl">Jami daromad, so'm</div>
+        <div class="hm">
+          {% if d.rev_delta is None %}<span class="delta flat">—</span>
+          {% elif d.rev_delta > 0 %}<span class="delta up"><svg class="i"><use href="#i-up"/></svg>+{{ d.rev_delta }}%</span>
+          {% elif d.rev_delta < 0 %}<span class="delta down"><svg class="i"><use href="#i-dn"/></svg>{{ d.rev_delta }}%</span>
           {% else %}<span class="delta flat">0%</span>{% endif %}
-          {% if k.prev is not None %}<span>O'tgan davr: {{ k.prev }}</span>{% else %}<span>{{ k.note }}</span>{% endif %}
+          <span>O'tgan davr: {{ d.rev_prev_short }}</span>
         </div>
       </div>
     </div>
-    {% endfor %}
+
+    {% for k in d.kpis %}{% if k.key != 'revenue' %}
+    <div class="card kpi">
+      <div class="kh">
+        <span class="ki" style="{% if k.key == 'new' %}background:#EAF0FF;color:#2F6BFF{% elif k.key == 'payments' %}background:#EEF0FF;color:#4F46E5{% elif k.key == 'conv' %}background:#E4F7EA;color:#16A34A{% elif k.key == 'arppu' %}background:#F1EBFF;color:#7C3AED{% else %}background:#FFF5DA;color:#E0A100{% endif %}">
+          <svg class="i"><use href="#i-{% if k.key == 'new' %}users{% elif k.key == 'payments' %}card{% elif k.key == 'conv' %}trend{% elif k.key == 'arppu' %}wallet{% else %}star{% endif %}"/></svg>
+        </span>
+        <div class="lbl">{{ k.label }}</div>
+      </div>
+      <div class="val num">{{ k.value }}</div>
+      <div class="meta">
+        {% if k.prev is None %}<span>{{ k.note }}</span>
+        {% elif k.delta is None %}<span class="delta flat">—</span>
+        {% elif k.delta > 0 %}<span class="delta up"><svg class="i"><use href="#i-up"/></svg>+{{ k.delta }}{% if k.delta_unit %} pp{% else %}%{% endif %}</span>
+        {% elif k.delta < 0 %}<span class="delta down"><svg class="i"><use href="#i-dn"/></svg>{{ k.delta }}{% if k.delta_unit %} pp{% else %}%{% endif %}</span>
+        {% else %}<span class="delta flat">0%</span>{% endif %}
+      </div>
+    </div>
+    {% endif %}{% endfor %}
   </section>
 
   <!-- Dinamika -->
@@ -300,16 +412,16 @@
     <div class="card">
       <div class="ch">
         <span class="ci"><svg class="i"><use href="#i-chart-bar"/></svg></span>
-        <div><h2>Ro'yxatdan o'tganlar dinamikasi</h2><p>Kunlik ro'yxatdan o'tganlar soni</p></div>
-        <span class="sp pill blue"><svg class="i"><use href="#i-user"/></svg>Jami: {{ d.reg_total }}</span>
+        <div class="tt"><h2>Ro'yxatdan o'tganlar dinamikasi</h2><p>Kundalik ro'yxatdan o'tganlar soni</p></div>
+        <span class="pill blue"><svg class="i"><use href="#i-user"/></svg>Jami: {{ d.reg_total }}</span>
       </div>
       <div class="chart"><canvas id="chReg" role="img" aria-label="Kunlik ro'yxatdan o'tganlar"></canvas></div>
     </div>
     <div class="card">
       <div class="ch">
-        <span class="ci" style="background:var(--green-soft);color:var(--green)"><svg class="i"><use href="#i-chart-line"/></svg></span>
-        <div><h2>Daromad dinamikasi</h2><p>Kunlik tushum (so'm) · obuna + liga + kitob</p></div>
-        <span class="sp pill green"><svg class="i"><use href="#i-coins"/></svg>Jami: {{ d.rev_total_short }}</span>
+        <span class="ci" style="background:var(--green-soft);color:var(--green)"><svg class="i"><use href="#i-trend"/></svg></span>
+        <div class="tt"><h2>Daromad dinamikasi</h2><p>Kunlik tushum (so'm)</p></div>
+        <span class="pill green"><svg class="i"><use href="#i-wallet"/></svg>Jami: {{ d.rev_total_short }}</span>
       </div>
       <div class="chart"><canvas id="chRev" role="img" aria-label="Kunlik daromad"></canvas></div>
     </div>
@@ -320,45 +432,40 @@
     <div class="card">
       <div class="ch">
         <span class="ci"><svg class="i"><use href="#i-funnel"/></svg></span>
-        <div><h2>Konversiya voronkasi</h2><p>Foydalanuvchi yo'li bo'yicha konversiya</p></div>
+        <div class="tt"><h2>Konversiya voronkasi</h2><p>Foydalanuvchi yo'li bo'yicha konversiya</p></div>
       </div>
-      <div class="fn">
-        {% for f in d.funnel %}
-        <div class="fs" title="{{ f.label }}: {{ f.fmt }} ({{ f.pct }}%)">
-          <svg class="i"><use href="#i-{{ f.icon }}"/></svg>
-          <span>{{ f.label }}</span>
-          <div class="tr">
-            <div class="bar" style="width: {{ f.bar }}%; background: {% if forloop.counter == 1 %}#1D4ED8{% elif forloop.counter == 2 %}#2F6BFF{% elif forloop.counter == 3 %}#5585FA{% elif forloop.counter == 4 %}#85ABFF{% else %}#B5CDFF{% endif %}"></div>
-            <span class="n {% if f.bar >= 22 and forloop.counter <= 3 %}inv{% endif %}">{{ f.fmt }}</span>
-            <span class="p {% if f.bar >= 90 and forloop.counter <= 3 %}inv{% endif %}">{{ f.pct }}%</span>
-          </div>
+      <div class="funnel">
+        <div class="fshape" aria-hidden="true">
+          {% for f in d.funnel %}<div style="background:{% cycle '#1D5BF0' '#3B6FF5' '#5A7FF7' '#7C8CF8' '#9B8AF6' '#B48AF4' %}">{{ f.fmt }}</div>{% endfor %}
         </div>
-        {% endfor %}
+        <ul class="flist">
+          {% for f in d.funnel %}<li><i class="d" style="background:{% cycle '#1D5BF0' '#3B6FF5' '#5A7FF7' '#7C8CF8' '#9B8AF6' '#B48AF4' %}"></i><span>{{ f.label }}</span><span class="p num">{{ f.pct }}%</span></li>{% endfor %}
+        </ul>
       </div>
     </div>
 
     <div class="card">
       <div class="ch">
-        <span class="ci"><svg class="i"><use href="#i-box"/></svg></span>
-        <div><h2>Obuna holati</h2><p>Hozirgi holat bo'yicha</p></div>
+        <span class="ci"><svg class="i"><use href="#i-layers"/></svg></span>
+        <div class="tt"><h2>Obuna holati</h2><p>Hozirgi holat bo'yicha</p></div>
       </div>
       <div class="tiles">
-        <div class="tile"><span class="ti" style="background:#16A34A"><svg class="i"><use href="#i-check"/></svg></span><div><span>Faol obunachilar</span><b>{{ d.subs.paid }}</b></div></div>
-        <div class="tile"><span class="ti" style="background:#5585FA"><svg class="i"><use href="#i-clock"/></svg></span><div><span>Tekin muddatda</span><b>{{ d.subs.trial }}</b></div></div>
-        <div class="tile"><span class="ti" style="background:#F5B400;color:#3D2A00"><svg class="i"><use href="#i-alert"/></svg></span><div><span>7 kunda tugaydi</span><b>{{ d.subs.expiring }}</b></div></div>
-        <div class="tile"><span class="ti" style="background:#F26D6D"><svg class="i"><use href="#i-x"/></svg></span><div><span>Muddati tugagan</span><b>{{ d.subs.expired }}</b></div></div>
+        <div class="tile t-green"><span class="ti" style="background:#22C55E"><svg class="i"><use href="#i-check"/></svg></span><span class="tl">Faol obunalar</span><b class="num">{{ d.subs.paid }}</b></div>
+        <div class="tile t-blue"><span class="ti" style="background:#3B7BFF"><svg class="i"><use href="#i-gift"/></svg></span><span class="tl">Tekin muddat</span><b class="num">{{ d.subs.trial }}</b></div>
+        <div class="tile t-amber"><span class="ti" style="background:#F5B400"><svg class="i"><use href="#i-pause"/></svg></span><span class="tl">7 kun ichida tugaydi</span><b class="num">{{ d.subs.expiring }}</b></div>
+        <div class="tile t-red"><span class="ti" style="background:#F26D6D"><svg class="i"><use href="#i-x"/></svg></span><span class="tl">Muddati tugagan</span><b class="num">{{ d.subs.expired }}</b></div>
       </div>
     </div>
 
     <div class="card">
       <div class="ch">
-        <span class="ci" style="background:var(--violet-soft);color:var(--violet)"><svg class="i"><use href="#i-pie"/></svg></span>
-        <div><h2>Foydalanuvchilar tarkibi</h2></div>
+        <span class="ci" style="background:var(--violet-soft);color:var(--violet)"><svg class="i"><use href="#i-hex"/></svg></span>
+        <div class="tt"><h2>Foydalanuvchilar tarkibi</h2></div>
       </div>
       <div class="donut-wrap">
-        <div class="donut"><canvas id="chRoles"></canvas><div class="c"><div><b>{{ d.total_users }}</b><span>Jami</span></div></div></div>
+        <div class="donut"><canvas id="chRoles"></canvas><div class="c"><div><b class="num">{{ d.total_users }}</b><span>Jami</span></div></div></div>
         <ul class="legend">
-          {% for r in d.roles %}<li title="{{ r.label }}: {{ r.fmt }} · shu davrda +{{ r.new }}"><i class="d" style="background:{% cycle '#2F6BFF' '#22C55E' '#F5B400' '#A855F7' %}"></i><span class="l">{{ r.label }}</span><span class="p">{{ r.pct }}%</span></li>{% endfor %}
+          {% for r in d.roles %}<li><i class="d" style="background:{% cycle '#2F6BFF' '#22C55E' '#F5B400' '#A855F7' %}"></i><span>{{ r.label }}</span><span class="p num">{{ r.pct }}%</span></li>{% endfor %}
         </ul>
       </div>
     </div>
@@ -366,13 +473,13 @@
     <div class="card">
       <div class="ch">
         <span class="ci" style="background:var(--green-soft);color:var(--green)"><svg class="i"><use href="#i-device"/></svg></span>
-        <div><h2>Qurilma bo'yicha</h2></div>
+        <div class="tt"><h2>Qurilma bo'yicha</h2></div>
       </div>
       {% if d.devices %}
       <div class="donut-wrap">
-        <div class="donut"><canvas id="chDev"></canvas><div class="c"><div><b>{{ d.dev_total }}</b><span>Jami</span></div></div></div>
+        <div class="donut"><canvas id="chDev"></canvas><div class="c"><div><b class="num">{{ d.dev_total }}</b><span>Jami</span></div></div></div>
         <ul class="legend">
-          {% for r in d.devices %}<li title="{{ r.label }}: {{ r.fmt }}"><i class="d" style="background:{% cycle '#2F6BFF' '#22C55E' '#F5B400' '#A855F7' %}"></i><span class="l">{{ r.label }}</span><span class="p">{{ r.pct }}%</span></li>{% endfor %}
+          {% for r in d.devices %}<li><i class="d" style="background:{% cycle '#2F6BFF' '#22C55E' '#F5B400' '#A855F7' %}"></i><span>{{ r.label }}</span><span class="p num">{{ r.pct }}%</span></li>{% endfor %}
         </ul>
       </div>
       {% else %}<div class="empty">Bu davrda ro'yxatdan o'tish yo'q</div>{% endif %}
@@ -381,14 +488,12 @@
     <div class="card">
       <div class="ch">
         <span class="ci" style="background:var(--green-soft);color:var(--green)"><svg class="i"><use href="#i-wallet"/></svg></span>
-        <div><h2>Daromad manbalari</h2></div>
+        <div class="tt"><h2>Daromad manbalari</h2></div>
       </div>
-      <div class="stack" role="img" aria-label="Daromad manbalari ulushi">
-        {% for s in d.sources %}{% if s.pct %}<div style="width: {{ s.pct }}%; background: {% if forloop.counter == 1 %}#2F6BFF{% elif forloop.counter == 2 %}#22C55E{% else %}#F5B400{% endif %}" title="{{ s.label }} {{ s.pct }}%"></div>{% endif %}{% endfor %}
-      </div>
-      <ul class="legend src">
-        {% for s in d.sources %}<li><i class="d" style="background:{% cycle '#2F6BFF' '#22C55E' '#F5B400' %}"></i><span class="l">{{ s.label }}</span><span class="v">{{ s.fmt }}</span><span class="p">{{ s.pct }}%</span></li>{% endfor %}
+      <ul class="src">
+        {% for s in d.sources %}<li><i class="d" style="background:{% cycle '#2F6BFF' '#22C55E' '#F5B400' %}"></i><span>{{ s.label }}</span><span class="v num">{{ s.fmt }}</span><span class="p num">{{ s.pct }}%</span></li>{% endfor %}
       </ul>
+      <div class="src-total"><span>Jami · {{ d.rev_count }} ta to'lov</span><b class="num">{{ d.rev_total }}</b></div>
     </div>
   </section>
 
@@ -397,38 +502,38 @@
     <div class="card">
       <div class="ch">
         <span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>
-        <div><h2>Viloyatlar bo'yicha o'quvchilar</h2></div>
+        <div class="tt"><h2>Viloyatlar bo'yicha o'quvchilar</h2><p>Jami {{ d.all_students }} o'quvchi</p></div>
       </div>
-      <div class="tbl-h rg"><span></span><span></span><span></span><span class="v" style="font-weight:600;color:var(--muted)">Jami</span><span class="g zero" style="font-weight:600">O'zgarish</span></div>
       {% for r in d.regions %}
-      <div class="rg" title="{{ r.label }}: {{ r.fmt }} · shu davrda +{{ r.new }}">
-        <span class="i">{{ forloop.counter }}</span><span class="l">{{ r.label }}</span>
+      <div class="rg">
+        <span class="l">{{ r.label }}</span>
         <div class="t"><div style="width: {{ r.bar }}%"></div></div>
-        <span class="v">{{ r.fmt }}</span>
-        <span class="g {% if not r.growth %}zero{% endif %}">{% if r.growth %}+{{ r.growth }}%{% else %}—{% endif %}</span>
+        <span class="v num">{{ r.pct }}%</span>
+        <span class="g num">{{ r.fmt }}</span>
       </div>
       {% empty %}<div class="empty">Ma'lumot yo'q</div>{% endfor %}
     </div>
 
     <div class="card">
       <div class="ch">
-        <span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>
-        <div><h2>Ro'yxatdan o'tish faolligi</h2><p>Hafta kuni × soat</p></div>
-        <span class="sp scale">Kam <i style="background:var(--q1)"></i><i style="background:var(--q3)"></i><i style="background:var(--q5)"></i><i style="background:var(--q6)"></i> Ko'p</span>
+        <span class="ci"><svg class="i"><use href="#i-calgrid"/></svg></span>
+        <div class="tt"><h2>Ro'yxatdan o'tish faolligi</h2><p>Hafta kuni × soat</p></div>
       </div>
       <div class="heat" id="heat"></div>
+      <div class="scale">Kam <i style="background:var(--q1)"></i><i style="background:var(--q3)"></i><i style="background:var(--q5)"></i><i style="background:var(--q6)"></i> Ko'p</div>
     </div>
 
     <div class="card">
       <div class="ch">
         <span class="ci" style="background:var(--violet-soft);color:var(--violet)"><svg class="i"><use href="#i-book"/></svg></span>
-        <div><h2>Eng mashhur fanlar</h2><p>Mavzu tugatgan o'quvchilar</p></div>
+        <div class="tt"><h2>Eng mashhur fanlar</h2><p>Ko'p o'quvchi tanlagan fanlar</p></div>
       </div>
       {% for x in d.subjects %}
-      <div class="sb" title="{{ x.label }}: {{ x.fmt }} o'quvchi">
+      <div class="sb">
+        <span class="gl" aria-hidden="true">{% cycle 'π' '√x' '△' 'Σ' '%' %}</span>
         <span class="l">{{ x.label }}</span>
         <div class="t"><div style="width: {{ x.bar }}%"></div></div>
-        <span class="v">{{ x.fmt }}</span>
+        <span class="v num">{{ x.fmt }}</span>
       </div>
       {% empty %}<div class="empty">Bu davrda mavzu tugatilmagan</div>{% endfor %}
     </div>
@@ -436,12 +541,12 @@
     <div class="card">
       <div class="ch">
         <span class="ci" style="background:var(--violet-soft);color:var(--violet)"><svg class="i"><use href="#i-ticket"/></svg></span>
-        <div><h2>Kuponlar samaradorligi</h2></div>
+        <div class="tt"><h2>Kuponlar samaradorligi</h2></div>
       </div>
-      <div class="kv"><svg class="i"><use href="#i-tag"/></svg>Faol kuponlar<b>{{ d.coupon_summary.active }}</b></div>
-      <div class="kv"><svg class="i"><use href="#i-check"/></svg>Ishlatilgan (shu davrda)<b>{{ d.coupon_summary.used }}</b></div>
-      <div class="kv"><svg class="i"><use href="#i-percent"/></svg>Jami chegirma<b>{{ d.coupon_summary.given }}</b></div>
-      <div class="kv"><svg class="i"><use href="#i-calc"/></svg>O'rtacha chegirma<b>{{ d.coupon_summary.avg }}</b></div>
+      <div class="kv"><span class="ki"><svg class="i"><use href="#i-tag"/></svg></span><span>Faol kuponlar</span><b class="num">{{ d.coupon_summary.active }}</b></div>
+      <div class="kv"><span class="ki"><svg class="i"><use href="#i-check"/></svg></span><span>Ishlatilgan kuponlar</span><b class="num">{{ d.coupon_summary.used }}</b></div>
+      <div class="kv"><span class="ki" style="background:var(--green-soft);color:var(--green)"><svg class="i"><use href="#i-percent"/></svg></span><span>Jami chegirma</span><b class="num">{{ d.coupon_summary.given }}</b></div>
+      <div class="kv"><span class="ki"><svg class="i"><use href="#i-calc"/></svg></span><span>O'rtacha chegirma</span><b class="num">{{ d.coupon_summary.avg }}</b></div>
     </div>
   </section>
 
@@ -449,38 +554,39 @@
   <section class="row r-b">
     <div class="card">
       <div class="ch">
-        <span class="ci" style="background:#FFF5DD;color:#D97706"><svg class="i"><use href="#i-trophy"/></svg></span>
-        <div><h2>Top o'qituvchilar</h2><p>Referal havola va kupon orqali</p></div>
+        <span class="ci" style="background:#FFF5DA;color:#D97706"><svg class="i"><use href="#i-trophy"/></svg></span>
+        <div class="tt"><h2>Top o'qituvchilar</h2><p>Referal havola va kupon orqali</p></div>
       </div>
       {% if d.tutors %}
-      <div class="tw"><table>
-        <thead><tr><th>#</th><th>O'qituvchi</th><th class="num">Sotuvlar</th><th class="num">Daromad</th></tr></thead>
+      <table class="stack">
+        <thead><tr><th>#</th><th>O'qituvchi</th><th class="r">Sotuvlar</th><th class="r">Daromad</th></tr></thead>
         <tbody>{% for t in d.tutors %}
-          <tr><td><span class="medal {% if forloop.counter <= 3 %}m{{ forloop.counter }}{% endif %}">{{ forloop.counter }}</span></td>
-            <td class="b">{{ t.name }}</td>
-            <td class="num" title="Referal: {{ t.ref }} · Kupon: {{ t.cpn }}">{{ t.students }} ta</td>
-            <td class="num b">{{ t.revenue }}</td></tr>
+          <tr><td class="m-n"><span class="medal {% if forloop.counter <= 3 %}m{{ forloop.counter }}{% endif %}">{{ forloop.counter }}</span></td>
+            <td class="b m-t">{{ t.name }}</td>
+            <td class="r num m-s"><span class="muted">{{ t.students }} ta o'quvchi</span></td>
+            <td class="r b num m-r">{{ t.revenue }}</td></tr>
         {% endfor %}</tbody>
-      </table></div>
+      </table>
       {% else %}<div class="empty">Bu davrda tutorlar orqali to'lov bo'lmagan</div>{% endif %}
     </div>
 
     <div class="card">
       <div class="ch">
         <span class="ci" style="background:var(--violet-soft);color:var(--violet)"><svg class="i"><use href="#i-receipt"/></svg></span>
-        <div><h2>So'nggi to'lovlar</h2><p>Faqat muvaffaqiyatli to'lovlar</p></div>
-        <a class="sp link" href="?from={{ d.range.start }}&to={{ d.range.end }}&export=xlsx">Excel'da barchasi <svg class="i"><use href="#i-arrow"/></svg></a>
+        <div class="tt"><h2>So'nggi to'lovlar</h2><p>Faqat muvaffaqiyatli to'lovlar</p></div>
       </div>
       {% if d.recent %}
-      <div class="tw"><table>
-        <thead><tr><th>#</th><th>Foydalanuvchi</th><th>Tarif</th><th class="num">To'lov summasi</th><th>To'lov turi</th><th class="num">To'lov sanasi</th></tr></thead>
+      <table class="stack">
+        <thead><tr><th>#</th><th>Foydalanuvchi</th><th>Tarif</th><th class="r">Summa</th><th>To'lov turi</th><th class="r">Sana</th></tr></thead>
         <tbody>{% for p in d.recent %}
-          <tr><td>{{ forloop.counter }}</td><td class="b">{{ p.name }}</td><td>{{ p.what }}</td>
-            <td class="num b">{{ p.amount }}</td>
-            <td><span class="gw"><i style="background: {{ p.gw_color }}">{{ p.gw_mark }}</i>{{ p.gateway }}</span></td>
-            <td class="num">{{ p.date }}</td></tr>
+          <tr><td class="m-n"><span class="medal">{{ forloop.counter }}</span></td>
+            <td class="b m-t">{{ p.name }}</td>
+            <td class="m-s"><span class="muted">{{ p.what }}</span></td>
+            <td class="r b num m-r">{{ p.amount }}</td>
+            <td class="m-s3"><span class="gw"><i style="background: {{ p.gw_color }}">{{ p.gw_mark }}</i>{{ p.gateway }}</span></td>
+            <td class="r num m-s2"><span class="muted">{{ p.date }}</span></td></tr>
         {% endfor %}</tbody>
-      </table></div>
+      </table>
       {% else %}<div class="empty">Bu davrda to'lov bo'lmagan</div>{% endif %}
     </div>
   </section>
@@ -504,30 +610,43 @@
     return fmt(n);
   };
 
+  /* dropdownlar: tashqariga bosilganda yopiladi, bittasi ochilsa boshqasi yopiladi */
+  var dds = document.querySelectorAll('details.dd');
+  dds.forEach(function (el) {
+    el.addEventListener('toggle', function () {
+      if (el.open) dds.forEach(function (o) { if (o !== el) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    dds.forEach(function (el) { if (!el.contains(e.target)) el.open = false; });
+  });
+
   /* heatmap */
   var ramp = ['--q0', '--q1', '--q2', '--q3', '--q4', '--q5', '--q6'];
   var hMax = Math.max.apply(null, D.heat.map(function (r) { return Math.max.apply(null, r); })) || 1;
   var html = '';
   D.heat.forEach(function (row, di) {
     html += '<span class="d">' + D.weekdays[di] + '</span>';
-    row.forEach(function (val, hi) {
+    row.forEach(function (val) {
       var lvl = val === 0 ? 0 : Math.min(6, 1 + Math.floor((val / hMax) * 5.999));
-      var hh = String(hi).padStart(2, '0');
-      html += '<span class="cell" style="background:var(' + ramp[lvl] + ')" title="' + D.weekdays[di] + ', ' + hh + ':00–' + hh + ':59 — ' + fmt(val) + ' ta"></span>';
+      html += '<span class="cell" style="background:var(' + ramp[lvl] + ')"></span>';
     });
   });
+  html += '<span></span>';
+  for (var h = 0; h < 24; h += 3) html += '<span class="ax">' + String(h).padStart(2, '0') + ':00</span>';
   document.getElementById('heat').innerHTML = html;
 
   if (!window.Chart) return;
   Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
   Chart.defaults.font.size = 11;
   Chart.defaults.color = '#8A93AD';
+  var mobile = window.matchMedia('(max-width: 640px)').matches;
   var tooltip = { backgroundColor: '#0F1B3D', titleColor: '#fff', bodyColor: '#DCE3F5', padding: 10, cornerRadius: 10, displayColors: false, titleFont: { weight: '600' } };
   var labels = D.daily.map(function (d) { var p = d.date.split('-'); return p[2] + '.' + p[1]; });
   var title = function (i) { return D.daily[i[0].dataIndex].date.split('-').reverse().join('.'); };
   var axes = function (fy) {
     return {
-      x: { grid: { display: false }, border: { color: '#E7ECF5' }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9 } },
+      x: { grid: { display: false }, border: { color: '#E6ECF6' }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: mobile ? 5 : 9 } },
       y: { beginAtZero: true, border: { display: false }, grid: { color: '#EEF1F7' }, ticks: { maxTicksLimit: 5, precision: 0, callback: fy } }
     };
   };
@@ -543,12 +662,13 @@
   });
 
   var rc = document.getElementById('chRev');
-  var g = rc.getContext('2d').createLinearGradient(0, 0, 0, 210);
-  g.addColorStop(0, 'rgba(34,197,94,.28)'); g.addColorStop(1, 'rgba(34,197,94,0)');
+  var g = rc.getContext('2d').createLinearGradient(0, 0, 0, 230);
+  g.addColorStop(0, 'rgba(34,197,94,.30)'); g.addColorStop(1, 'rgba(34,197,94,0)');
   new Chart(rc, {
     type: 'line',
     data: { labels: labels, datasets: [{ data: D.daily.map(function (d) { return d.rev; }), borderColor: '#16A34A', backgroundColor: g, fill: true,
-      borderWidth: 2.2, tension: .4, cubicInterpolationMode: 'monotone', pointRadius: D.daily.length > 45 ? 0 : 3, pointHoverRadius: 5, pointBackgroundColor: '#fff', pointBorderColor: '#16A34A', pointBorderWidth: 2 }] },
+      borderWidth: 2.2, tension: .4, cubicInterpolationMode: 'monotone', pointRadius: (D.daily.length > 45 || mobile) ? 0 : 3, pointHoverRadius: 5,
+      pointBackgroundColor: '#fff', pointBorderColor: '#16A34A', pointBorderWidth: 2 }] },
     options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: { legend: { display: false }, tooltip: Object.assign({}, tooltip, { callbacks: { title: title,
         label: function (c) { return fmt(c.parsed.y) + " so'm"; } } }) },
@@ -562,9 +682,8 @@
     new Chart(el, {
       type: 'doughnut',
       data: { labels: rows.map(function (r) { return r.label; }),
-        datasets: [{ data: rows.map(function (r) { return r.value; }), backgroundColor: COLORS, borderColor: '#fff', borderWidth: 2, hoverOffset: 3 }] },
-      options: { maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false },
-        tooltip: Object.assign({}, tooltip, { callbacks: { label: function (c) { return c.label + ': ' + fmt(c.parsed) + ' (' + rows[c.dataIndex].pct + '%)'; } } }) } }
+        datasets: [{ data: rows.map(function (r) { return r.value; }), backgroundColor: COLORS, borderColor: '#fff', borderWidth: 2, hoverOffset: 0 }] },
+      options: { maintainAspectRatio: false, cutout: '74%', events: [], plugins: { legend: { display: false }, tooltip: { enabled: false } } }
     });
   };
   donut('chRoles', D.roles);
