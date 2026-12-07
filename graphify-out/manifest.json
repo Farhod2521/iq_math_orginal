@@ -66,15 +66,15 @@
     "semantic_hash": "e298482a1b254aa6a045b9036415d64d"
   },
   "config/settings/production.py": {
-    "mtime": 1788338205.490382,
-    "seen": 1790226083.6567912,
-    "ast_hash": "9103dd0a1a0c9d35bfdf3c6dafe1250b",
-    "semantic_hash": "9103dd0a1a0c9d35bfdf3c6dafe1250b"
+    "mtime": 1794810817.8145509,
+    "seen": 1796619135.2624493,
+    "ast_hash": "ab336bba7973269c1a17b6d93d071c25",
+    "semantic_hash": ""
   },
   "config/urls.py": {
-    "mtime": 1793771458.8992782,
-    "seen": 1793880221.5476081,
-    "ast_hash": "eed0ac0f355a589313b68e6d04734a7b",
+    "mtime": 1794993555.1511786,
+    "seen": 1796619135.2624505,
+    "ast_hash": "1d76c9a54827b998ebf1cbb1421aa79f",
     "semantic_hash": ""
   },
   "config/wsgi.py": {
@@ -120,10 +120,10 @@
     "semantic_hash": "3eea29aa15f0839d66a8eee9b25f5db1"
   },
   "django_app/app_battle/engine.py": {
-    "mtime": 1788343496.5711293,
-    "seen": 1790226083.656796,
-    "ast_hash": "633878562318150104df942edc99be0c",
-    "semantic_hash": "633878562318150104df942edc99be0c"
+    "mtime": 1794226562.9094024,
+    "seen": 1796619135.262459,
+    "ast_hash": "f0e31f6972e89bda991fa35b511a15d8",
+    "semantic_hash": ""
   },
   "django_app/app_battle/grading.py": {
     "mtime": 1788330100.9752915,
@@ -324,9 +324,9 @@
     "semantic_hash": "28f6e3ed7a2a860450161ac3bca61c76"
   },
   "django_app/app_book/views.py": {
-    "mtime": 1792987925.6823726,
-    "seen": 1793880221.5476515,
-    "ast_hash": "11f4152d31e412cd7618e5f027cad06a",
+    "mtime": 1794226562.9624434,
+    "seen": 1796619135.2624934,
+    "ast_hash": "0c3fb733613a009f797fb86f46a775fd",
     "semantic_hash": ""
   },
   "django_app/app_chat/__init__.py": {
@@ -834,15 +834,15 @@
     "semantic_hash": "77556f9287c0182bba9fb2ba0a80da7d"
   },
   "django_app/app_management/urls.py": {
-    "mtime": 1793775089.3744617,
-    "seen": 1793880221.547761,
-    "ast_hash": "a7c0b2c75da34b272e36d88e755e59ef",
+    "mtime": 1794827814.7530007,
+    "seen": 1796619135.2626066,
+    "ast_hash": "f2846dd535ef24d1351d17d3f28d4c31",
     "semantic_hash": ""
   },
   "django_app/app_management/views.py": {
-    "mtime": 1792987925.7026126,
-    "seen": 1793880221.547762,
-    "ast_hash": "b5a4b53b39674591161af065bf5b8159",
+    "mtime": 1794996187.2560518,
+    "seen": 1796619135.2626073,
+    "ast_hash": "076fe27ef0afa572313ac26aa40490b8",
     "semantic_hash": ""
   },
   "django_app/app_payments/VIEW/subscription_crud.py": {
@@ -852,9 +852,9 @@
     "semantic_hash": "b5bd132d7efb517505495da4e26258a0"
   },
   "django_app/app_payments/VIEW/subscription_setting_crud.py": {
-    "mtime": 1792987925.7184289,
-    "seen": 1793880221.547764,
-    "ast_hash": "e28f44dd6307763ff1c978af71973a88",
+    "mtime": 1794209888.854669,
+    "seen": 1796619135.2626092,
+    "ast_hash": "24d6641debb7861acaac8e1c2e279b38",
     "semantic_hash": ""
   },
   "django_app/app_payments/VIEW/subscriptionplan_serizlizers.py": {
@@ -876,9 +876,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "django_app/app_payments/admin.py": {
-    "mtime": 1791266620.4742985,
-    "seen": 1793880221.5477679,
-    "ast_hash": "0eb5dafd0ac5b5d90d05780009f8677b",
+    "mtime": 1794215587.0274472,
+    "seen": 1796619135.2626126,
+    "ast_hash": "d64a9b19b0c8e0bfa3067968d5ba70df",
     "semantic_hash": ""
   },
   "django_app/app_payments/apps.py": {
@@ -984,22 +984,22 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "django_app/app_payments/models.py": {
-    "mtime": 1791266569.205735,
-    "seen": 1793880221.5477874,
-    "ast_hash": "ceda68d7c806897d7ad895f8a141c610",
+    "mtime": 1794827985.8985991,
+    "seen": 1796619135.2626374,
+    "ast_hash": "943dc3a25823bd27f1ae6c5495beb178",
     "semantic_hash": ""
   },
   "django_app/app_payments/serializers.py": {
-    "mtime": 1791353879.0119474,
-    "seen": 1793880221.5477884,
-    "ast_hash": "a86fda733ee6d75b969dfcb00d83fee6",
+    "mtime": 1794380005.8943822,
+    "seen": 1796619135.2626383,
+    "ast_hash": "69709009154ef8b43b7299924ab7e3e0",
     "semantic_hash": ""
   },
   "django_app/app_payments/tasks.py": {
-    "mtime": 1785301014.9296231,
-    "seen": 1790226083.6568732,
-    "ast_hash": "e6b7ccead303337962322d2e9b01ab31",
-    "semantic_hash": "e6b7ccead303337962322d2e9b01ab31"
+    "mtime": 1794996144.3589768,
+    "seen": 1796619135.262639,
+    "ast_hash": "4c1f449a7c5d2dd3f749c0a46b8e5267",
+    "semantic_hash": ""
   },
   "django_app/app_payments/tests.py": {
     "mtime": 1785301014.9296231,
@@ -1014,21 +1014,21 @@
     "semantic_hash": "5a12c5d34747981cc2f866de4763a810"
   },
   "django_app/app_payments/urls.py": {
-    "mtime": 1785301014.9296231,
-    "seen": 1790226083.656875,
-    "ast_hash": "9ec9da7d1f114f7b14520bc3da4f2b75",
-    "semantic_hash": "9ec9da7d1f114f7b14520bc3da4f2b75"
+    "mtime": 1794828025.264919,
+    "seen": 1796619135.2626421,
+    "ast_hash": "e1c4e3d7169205bdc7079fdab0b5d044",
+    "semantic_hash": ""
   },
   "django_app/app_payments/utils.py": {
-    "mtime": 1792987925.7184289,
-    "seen": 1793880221.5477931,
-    "ast_hash": "26de57492b0a4ab7867a48160a488a91",
+    "mtime": 1794996144.2175403,
+    "seen": 1796619135.262643,
+    "ast_hash": "ebebe171d67a704e06cebfdcd30738f0",
     "semantic_hash": ""
   },
   "django_app/app_payments/views.py": {
-    "mtime": 1791353879.0119474,
-    "seen": 1793880221.5477939,
-    "ast_hash": "a02583983ce2c99b0d1a3ab039620eed",
+    "mtime": 1796301310.4082613,
+    "seen": 1796619135.262644,
+    "ast_hash": "97cc531a3102db1358cd06127d95d508",
     "semantic_hash": ""
   },
   "django_app/app_student/View/__init__.py": {
@@ -1056,10 +1056,10 @@
     "semantic_hash": "98288619440e50d1774ab68db26ace38"
   },
   "django_app/app_student/View/convertView.py": {
-    "mtime": 1785301014.9296231,
-    "seen": 1790226083.6568806,
-    "ast_hash": "403b7d6afd501fb7d7191445d97c4df2",
-    "semantic_hash": "403b7d6afd501fb7d7191445d97c4df2"
+    "mtime": 1794226562.927456,
+    "seen": 1796619135.2626493,
+    "ast_hash": "f41b760326d68cf505289c7e18dcc0b2",
+    "semantic_hash": ""
   },
   "django_app/app_student/View/coupon_create_apiview.py": {
     "mtime": 1785301014.9296231,
@@ -1086,10 +1086,10 @@
     "semantic_hash": ""
   },
   "django_app/app_student/View/product_exchange.py": {
-    "mtime": 1785301014.9296231,
-    "seen": 1790226083.6568832,
-    "ast_hash": "8b95c90694b60d1bbbcd0e08b8f14bec",
-    "semantic_hash": "8b95c90694b60d1bbbcd0e08b8f14bec"
+    "mtime": 1794226562.927456,
+    "seen": 1796619135.2626579,
+    "ast_hash": "016937bdfb6d95678cdbaead0ff0f6ef",
+    "semantic_hash": ""
   },
   "django_app/app_student/View/score_log_api.py": {
     "mtime": 1785301014.9296231,
@@ -1098,10 +1098,10 @@
     "semantic_hash": "bd3d456b69a37d8539ed4437bc772f5c"
   },
   "django_app/app_student/View/som_transfer.py": {
-    "mtime": 1785301014.9296231,
-    "seen": 1790226083.6568859,
-    "ast_hash": "c7dfbc3af103af8ce78e4ed585f3be43",
-    "semantic_hash": "c7dfbc3af103af8ce78e4ed585f3be43"
+    "mtime": 1794226562.927456,
+    "seen": 1796619135.2626595,
+    "ast_hash": "1e1051284a09ede508499306ea59c234",
+    "semantic_hash": ""
   },
   "django_app/app_student/View/student_home_dashboard.py": {
     "mtime": 1791350089.8052428,
@@ -1122,10 +1122,10 @@
     "semantic_hash": "bb5ee942fe3cfff983a16271005f89ad"
   },
   "django_app/app_student/View/student_statistics.py": {
-    "mtime": 1785301014.9296231,
-    "seen": 1790226083.6568878,
-    "ast_hash": "5c5487bf35306c2edef33ea61e007fb6",
-    "semantic_hash": "5c5487bf35306c2edef33ea61e007fb6"
+    "mtime": 1794996187.1956952,
+    "seen": 1796619135.2626631,
+    "ast_hash": "4c2a8e2293f4298ae5e71237ab401560",
+    "semantic_hash": ""
   },
   "django_app/app_student/View/superadmin_diagnost_crud.py": {
     "mtime": 1785301014.9296231,
@@ -1152,9 +1152,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "django_app/app_student/admin.py": {
-    "mtime": 1791194927.2828107,
-    "seen": 1793880221.547819,
-    "ast_hash": "46d29d14e4e1f8d721846133172bf3b8",
+    "mtime": 1794226650.7673974,
+    "seen": 1796619135.2626715,
+    "ast_hash": "57fed4ce892b127ab376bd2b59db71fc",
     "semantic_hash": ""
   },
   "django_app/app_student/apps.py": {
@@ -1290,9 +1290,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "django_app/app_student/models.py": {
-    "mtime": 1791194934.639227,
-    "seen": 1793880221.547844,
-    "ast_hash": "a13de2de69b5a479f22b50c12077329e",
+    "mtime": 1794391296.3067787,
+    "seen": 1796619135.262702,
+    "ast_hash": "4b421c454262910de64e35212533d6f8",
     "semantic_hash": ""
   },
   "django_app/app_student/paginations.py": {
@@ -1332,15 +1332,15 @@
     "semantic_hash": "3342ca9994744adce70883a8a6267717"
   },
   "django_app/app_student/urls.py": {
-    "mtime": 1792471134.1837645,
-    "seen": 1793880221.5478518,
-    "ast_hash": "226ae455a6f20e6f127b8dc07ef17afe",
+    "mtime": 1794226648.7850647,
+    "seen": 1796619135.2627103,
+    "ast_hash": "a109d417d126cc41e73c5c2b3c720d32",
     "semantic_hash": ""
   },
   "django_app/app_student/views.py": {
-    "mtime": 1793012350.0796964,
-    "seen": 1793880221.5478525,
-    "ast_hash": "d4c10af4e5a68f06e8cc806ce244a508",
+    "mtime": 1796619061.7596946,
+    "seen": 1796619135.2627113,
+    "ast_hash": "b753ef387d9845842191bc559aaa33b5",
     "semantic_hash": ""
   },
   "django_app/app_teacher/View/coupon.py": {
@@ -1392,16 +1392,16 @@
     "semantic_hash": "f338f9b9e6b00f44cc7809a1e917afca"
   },
   "django_app/app_teacher/View/teacherfine.py": {
-    "mtime": 1785301014.9467916,
-    "seen": 1790226083.6569107,
-    "ast_hash": "a52ee1f5a14849422cc94896a3621d30",
-    "semantic_hash": "a52ee1f5a14849422cc94896a3621d30"
+    "mtime": 1794226562.9618728,
+    "seen": 1796619135.262722,
+    "ast_hash": "44a6ca440d54fb35c2ce2e3351c403a5",
+    "semantic_hash": ""
   },
   "django_app/app_teacher/View/teacherreward.py": {
-    "mtime": 1785301014.9467916,
-    "seen": 1790226083.6569111,
-    "ast_hash": "f5a476062efd30325e3d3c9759350a44",
-    "semantic_hash": "f5a476062efd30325e3d3c9759350a44"
+    "mtime": 1794226562.9618728,
+    "seen": 1796619135.262723,
+    "ast_hash": "91de8de465a14285aadee56135932e6e",
+    "semantic_hash": ""
   },
   "django_app/app_teacher/View/unsolved.py": {
     "mtime": 1785301014.9467916,
@@ -1698,10 +1698,10 @@
     "semantic_hash": "a2969b7e932c043782f5f9fc3b502ad2"
   },
   "django_app/app_unversial_view/universal_statistics.py": {
-    "mtime": 1785301014.9794016,
-    "seen": 1790226083.6569366,
-    "ast_hash": "9c547949af962097bf426395443586da",
-    "semantic_hash": "9c547949af962097bf426395443586da"
+    "mtime": 1794996187.2070248,
+    "seen": 1796619135.2627752,
+    "ast_hash": "3b84e3307f285cb09bfe60eb5975ba46",
+    "semantic_hash": ""
   },
   "django_app/app_unversial_view/urls.py": {
     "mtime": 1785301014.9794016,
@@ -3786,9 +3786,9 @@
     "semantic_hash": ""
   },
   "django_app/app_liga/admin.py": {
-    "mtime": 1793773801.9058285,
-    "seen": 1793880221.5476782,
-    "ast_hash": "15c85cb86d96d1f0839d54eafc8a1d43",
+    "mtime": 1794828040.5997083,
+    "seen": 1796619135.262519,
+    "ast_hash": "9c7e9a62016555c35b37b6c9046760b1",
     "semantic_hash": ""
   },
   "django_app/app_liga/apps.py": {
@@ -3816,27 +3816,27 @@
     "semantic_hash": ""
   },
   "django_app/app_liga/models.py": {
-    "mtime": 1793948900.5416653,
-    "seen": 1793949586.5277421,
-    "ast_hash": "32b6db7536a409e3b9af96c65cb678f4",
+    "mtime": 1794827985.0972705,
+    "seen": 1796619135.2625268,
+    "ast_hash": "ae600376418186d3fce034e97c8b5762",
     "semantic_hash": ""
   },
   "django_app/app_liga/serializers.py": {
-    "mtime": 1793960471.3139334,
-    "seen": 1793961885.392204,
-    "ast_hash": "080fde0099cd0315f947ea426d6aaac1",
+    "mtime": 1794828039.756056,
+    "seen": 1796619135.2625275,
+    "ast_hash": "844bc1909170d1c045828c0fd58c1d61",
     "semantic_hash": ""
   },
   "django_app/app_liga/services.py": {
-    "mtime": 1793773872.1805663,
-    "seen": 1793880221.5476851,
-    "ast_hash": "b7db3ccd47b94d2fd55711d6a254d28e",
+    "mtime": 1794827998.8768249,
+    "seen": 1796619135.2625284,
+    "ast_hash": "0c136835976268da3ec6756017f113e5",
     "semantic_hash": ""
   },
   "django_app/app_liga/signals.py": {
-    "mtime": 1793773801.115194,
-    "seen": 1793880221.5476859,
-    "ast_hash": "594abf42dfd79bd50531bcdb3fc37ea4",
+    "mtime": 1794483249.7692232,
+    "seen": 1796619135.2625294,
+    "ast_hash": "0991c25c8b08889402963ce46e6625f6",
     "semantic_hash": ""
   },
   "django_app/app_liga/tasks.py": {
@@ -3846,9 +3846,9 @@
     "semantic_hash": ""
   },
   "django_app/app_liga/tests.py": {
-    "mtime": 1794199666.744483,
-    "seen": 1794199865.0985,
-    "ast_hash": "412ceb587ee36a83d1a876721a5707d9",
+    "mtime": 1794484757.262997,
+    "seen": 1796619135.2625315,
+    "ast_hash": "aa5d0c87a0c9c0384cf7c2c71e1c4f2a",
     "semantic_hash": ""
   },
   "django_app/app_liga/translation.py": {
@@ -3858,15 +3858,15 @@
     "semantic_hash": ""
   },
   "django_app/app_liga/urls.py": {
-    "mtime": 1793773803.1915803,
-    "seen": 1793880221.5476894,
-    "ast_hash": "1f22d9c5edb9e14230074556afbfb91d",
+    "mtime": 1794481306.6625757,
+    "seen": 1796619135.2625334,
+    "ast_hash": "5c2aceafdd1f28f10dd9eb16c6cd5713",
     "semantic_hash": ""
   },
   "django_app/app_liga/views.py": {
-    "mtime": 1794199624.957649,
-    "seen": 1794199865.0985036,
-    "ast_hash": "fd2badb843d094a0d38acd85383c2062",
+    "mtime": 1794827999.7072723,
+    "seen": 1796619135.2625341,
+    "ast_hash": "0f0aaede8e3d550abfdab81ae714d0a2",
     "semantic_hash": ""
   },
   "django_app/app_management/VIEW/ai_solutions.py": {
@@ -3936,9 +3936,9 @@
     "semantic_hash": ""
   },
   "django_app/app_student/View/parent_dashboard.py": {
-    "mtime": 1792987925.7184289,
-    "seen": 1793880221.5478048,
-    "ast_hash": "d79f9e2a7fe573771bf37358cb5c20d8",
+    "mtime": 1794996187.2560518,
+    "seen": 1796619135.2626567,
+    "ast_hash": "12dadf6b8cb2c5e563504d7551b09b94",
     "semantic_hash": ""
   },
   "django_app/app_student/View/student_streak.py": {
@@ -3948,9 +3948,9 @@
     "semantic_hash": ""
   },
   "django_app/app_student/View/teacher_student_overview.py": {
-    "mtime": 1792471242.4499917,
-    "seen": 1793880221.5478144,
-    "ast_hash": "7ad58e49f1a9cb839886ef69b7527ff0",
+    "mtime": 1794996192.045568,
+    "seen": 1796619135.262666,
+    "ast_hash": "7cabfbadd6378dbe48564e644cabfe1e",
     "semantic_hash": ""
   },
   "django_app/app_student/achievements.py": {
@@ -4305,6 +4305,168 @@
     "mtime": 1793965287.9815652,
     "seen": 1793965300.5649238,
     "ast_hash": "83593aef7dc0e4bf09e0a56a46364953",
+    "semantic_hash": ""
+  },
+  "config/media.py": {
+    "mtime": 1794810814.2696712,
+    "seen": 1796619135.2624443,
+    "ast_hash": "8b0a55e52984a696bb5ef3551e520efc",
+    "semantic_hash": ""
+  },
+  "django_app/app_liga/migrations/0004_ligaseason_entry_fee_ligaseason_payment_required.py": {
+    "mtime": 1794828044.308361,
+    "seen": 1796619135.2625244,
+    "ast_hash": "0db3ae68188e1d8af6b4bac6e68ac64a",
+    "semantic_hash": ""
+  },
+  "django_app/app_management/VIEW/revenue_report.py": {
+    "mtime": 1794827859.9694755,
+    "seen": 1796619135.2625504,
+    "ast_hash": "93a10aa7df097357b27df198bd2e98c0",
+    "semantic_hash": ""
+  },
+  "django_app/app_management/management/__init__.py": {
+    "mtime": 1794810865.9972577,
+    "seen": 1796619135.2625597,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "django_app/app_management/management/commands/__init__.py": {
+    "mtime": 1794810865.997387,
+    "seen": 1796619135.2625608,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "django_app/app_management/management/commands/fix_audit_content.py": {
+    "mtime": 1794821573.8910077,
+    "seen": 1796619135.2625613,
+    "ast_hash": "ca617157ed648c20c8f5b2e158db6180",
+    "semantic_hash": ""
+  },
+  "django_app/app_management/marketing_stats.py": {
+    "mtime": 1795406713.0302787,
+    "seen": 1796619135.2625623,
+    "ast_hash": "97a32d6f109e0b0d298b00523e26195c",
+    "semantic_hash": ""
+  },
+  "django_app/app_payments/management/__init__.py": {
+    "mtime": 1794998105.5813725,
+    "seen": 1796619135.2626145,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "django_app/app_payments/management/commands/__init__.py": {
+    "mtime": 1794998105.5815015,
+    "seen": 1796619135.2626152,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "django_app/app_payments/management/commands/backfill_payment_systems.py": {
+    "mtime": 1794998123.9448495,
+    "seen": 1796619135.2626166,
+    "ast_hash": "5aef4b6175d38db62ec336eba42a95cd",
+    "semantic_hash": ""
+  },
+  "django_app/app_payments/migrations/0017_payment_plan.py": {
+    "mtime": 1794207874.698314,
+    "seen": 1796619135.2626336,
+    "ast_hash": "7be05058579fdb3b883a4245d93d6ba2",
+    "semantic_hash": ""
+  },
+  "django_app/app_payments/migrations/0018_subscriptionsetting_default_tariff.py": {
+    "mtime": 1794209887.2288184,
+    "seen": 1796619135.2626345,
+    "ast_hash": "0c227bbf1f985ebb09619ea94af3a2e6",
+    "semantic_hash": ""
+  },
+  "django_app/app_payments/migrations/0019_payment_liga_season_payment_purpose.py": {
+    "mtime": 1794828044.308361,
+    "seen": 1796619135.2626355,
+    "ast_hash": "28dab5b8ff03937d7bce89ce9e7c38cb",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/View/daily_login_reward.py": {
+    "mtime": 1794391298.720409,
+    "seen": 1796619135.2626524,
+    "ast_hash": "cc86c89277ece4e284c8e38e382c9796",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/View/wallet_history.py": {
+    "mtime": 1794226632.5227056,
+    "seen": 1796619135.2626688,
+    "ast_hash": "08fdb582fb96c435a804a9cf1ef6852f",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/demo_access.py": {
+    "mtime": 1796619051.3163283,
+    "seen": 1796619135.2626731,
+    "ast_hash": "6023905045faede1f8c8e77c46cd4ae6",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/gol.py": {
+    "mtime": 1794483252.2605867,
+    "seen": 1796619135.2626739,
+    "ast_hash": "54b5fa454fe5ef82733348964624d27f",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/migrations/0020_studentpointlog.py": {
+    "mtime": 1794215288.465833,
+    "seen": 1796619135.2626965,
+    "ast_hash": "d26ba649ddfb607fd1073dde98fb09f4",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/migrations/0021_gol.py": {
+    "mtime": 1794218172.8566544,
+    "seen": 1796619135.2626975,
+    "ast_hash": "87157e5341443ef71a0b0f4c5de97993",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/migrations/0022_studentwalletlog.py": {
+    "mtime": 1794227013.0223923,
+    "seen": 1796619135.2626982,
+    "ast_hash": "6776bfa5a1c743d74d9274790451ef53",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/migrations/0023_wallet_backfill.py": {
+    "mtime": 1794227060.4137886,
+    "seen": 1796619135.2626994,
+    "ast_hash": "8273882f00f826e5c7838c97daf6e0b6",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/migrations/0024_pointlog_lesson_source.py": {
+    "mtime": 1794391313.5564651,
+    "seen": 1796619135.2627003,
+    "ast_hash": "0ce1ec9338749987f66b8228199e42a2",
+    "semantic_hash": ""
+  },
+  "django_app/app_student/wallet.py": {
+    "mtime": 1794226501.1996026,
+    "seen": 1796619135.262712,
+    "ast_hash": "3925d2e4cc99560e51daacaf80059bd0",
+    "semantic_hash": ""
+  },
+  "gol_sript.py": {
+    "mtime": 1794483449.0867858,
+    "seen": 1796619135.2628353,
+    "ast_hash": "350d5b79dd9ed129990b8631143553ff",
+    "semantic_hash": ""
+  },
+  "templates/marketing/_hero_bg.txt": {
+    "mtime": 1795406713.031281,
+    "seen": 1796619135.2628613,
+    "ast_hash": "38c1ea97e333b87979c593b297881de9",
+    "semantic_hash": ""
+  },
+  "templates/marketing/login.html": {
+    "mtime": 1794994354.5472069,
+    "seen": 1796619135.2628624,
+    "ast_hash": "c0e07960b181284220819a6c1e96e15c",
+    "semantic_hash": ""
+  },
+  "templates/marketing/stats.html": {
+    "mtime": 1795406713.0322795,
+    "seen": 1796619135.2628632,
+    "ast_hash": "95c8cb1a9cfec5132041c119c1f6ac44",
     "semantic_hash": ""
   }
 }

@@ -25,6 +25,49 @@ def student_has_full_access(student):
     return bool(sub.start_date and sub.end_date and sub.start_date <= current <= sub.end_date)
 
 
+def student_is_pro(student):
+    """Joriy tarif Start Pro'mi (/payments/subscription/trial_days/ dagi `is_pro` bilan bir xil):
+    oxirgi muvaffaqiyatli to'lov tarifi nomida "pro" bo'lsa — Pro; to'lov bo'lmasa (sinov) —
+    admin sozlamasidagi default tarif. Obuna amalda ekanligi bu yerda tekshirilmaydi."""
+    if student is None:
+        return False
+    from django_app.app_payments.models import Payment, SubscriptionSetting
+    from django_app.app_payments.views import _payment_plan
+
+    last_payment = (
+        Payment.objects.filter(student=student, status="success")
+        .order_by('-payment_date', '-created_at')
+        .first()
+    )
+    if last_payment:
+        plan = _payment_plan(last_payment)
+        if plan:
+            return "pro" in (plan.name_uz or plan.name or "").lower()
+    setting = SubscriptionSetting.objects.first()
+    default_tariff = getattr(setting, "default_tariff", None) or SubscriptionSetting.TARIFF_START_PRO
+    return default_tariff == SubscriptionSetting.TARIFF_START_PRO
+
+
+def start_subject_id(student, is_pro=None):
+    """Oddiy Start tarifida ochiq yagona fan — o'quvchi tanlagan fan (Student.class_name).
+    Start Pro bo'lsa yoki fan tanlanmagan bo'lsa — None (cheklov yo'q)."""
+    if student is None:
+        return None
+    if is_pro is None:
+        is_pro = student_is_pro(student)
+    if is_pro:
+        return None
+    return student.class_name_id
+
+
+def student_can_open_subject(student, subject_id):
+    """Obuna amalda va (Start Pro yoki Start'da tanlangan fan) bo'lsa — True."""
+    if not student_has_full_access(student):
+        return False
+    allowed = start_subject_id(student)
+    return allowed is None or allowed == subject_id
+
+
 def demo_topic_ids_for_class(class_id):
     """Sinfdagi bepul demo mavzular ID lari (set)."""
     if not class_id:
@@ -55,6 +98,7 @@ def is_topic_available(user, topic):
     if getattr(user, 'role', None) != 'student':
         return True
     student = getattr(user, 'student_profile', None)
-    if student_has_full_access(student):
+    subject_id = getattr(getattr(topic, 'chapter', None), 'subject_id', None)
+    if student_can_open_subject(student, subject_id):
         return True
     return topic.id in demo_topic_ids_for_topic(topic)

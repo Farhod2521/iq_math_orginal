@@ -805,6 +805,7 @@ class SubscriptionTrialDaysAPIView(APIView):
         return Response(
             {
                 "days_until_next_payment": remaining_days,
+                "trial_days": trial_days,  # sinov muddati (kun) — mobil banner progressi uchun
                 "trial_tariff": trial_tariff,
                 "end_date": subscription.end_date.strftime("%d/%m/%Y"),
                 "payment_amount": payment_amount,

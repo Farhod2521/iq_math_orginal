@@ -376,6 +376,13 @@ class StudentSubjectListAPIView(APIView):
             result = []
             is_open = is_subscription_valid or is_free_trial_active
 
+            # Start tarifida faqat o'quvchi tanlagan fan ochiq; qolganlari "Start Pro" belgisi bilan yopiq.
+            # None — cheklov yo'q (Start Pro yoki fan tanlanmagan).
+            start_only_subject_id = None
+            if is_open:
+                from .demo_access import start_subject_id
+                start_only_subject_id = start_subject_id(student)
+
             # Demo: obunasiz o'quvchiga har sinfning 2 ta bepul mavzusi bor fan ochiq ko'rinadi
             demo_subject_ids = set()
             if not is_open:
@@ -406,13 +413,16 @@ class StudentSubjectListAPIView(APIView):
             for subject in all_subjects:
                 row = progress_map.get(subject.id, {})
                 is_demo = not is_open and subject.id in demo_subject_ids
+                requires_pro = start_only_subject_id is not None and subject.id != start_only_subject_id
                 serialized = SubjectSerializer(subject, context={
-                    "is_open": is_open or is_demo,
+                    "is_open": (is_open and not requires_pro) or is_demo,
                     "is_diagnost_open": subject.id in diagnost_subject_ids,
                     "completed_topics": row.get('done', 0),
                     "in_progress_topics": row.get('started', 0),
                 }).data
                 serialized["is_demo"] = is_demo
+                # Start'da tanlanmagan fan — faqat Start Pro'da ochiladi (kartada "Start Pro" belgisi)
+                serialized["requires_pro"] = requires_pro
 
                 result.append(serialized)
 
@@ -576,7 +586,7 @@ class TopicListByChapterAPIView(APIView):
         if not student:
             return Response({"detail": "Foydalanuvchi uchun student profili topilmadi"}, status=status.HTTP_400_BAD_REQUEST)
 
-        from .demo_access import student_has_full_access, demo_topic_ids_for_class
+        from .demo_access import student_can_open_subject, demo_topic_ids_for_class
 
         try:
             chapter = Chapter.objects.select_related('subject').get(id=chapter_id)
@@ -585,7 +595,8 @@ class TopicListByChapterAPIView(APIView):
 
         topics = Topic.objects.filter(chapter=chapter).order_by('order')
 
-        if student_has_full_access(student):
+        # Start tarifida boshqa fan — obunasizdek (faqat demo mavzular) ishlaydi
+        if student_can_open_subject(student, chapter.subject_id):
             serializer = TopicSerializer(topics, many=True, context={'request': request})
             return Response(serializer.data, status=status.HTTP_200_OK)
 
