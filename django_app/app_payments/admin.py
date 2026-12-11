@@ -25,7 +25,7 @@ class SubscriptionSettingAdmin(admin.ModelAdmin):
 
 @admin.register(TariffFeatureSetting)
 class TariffFeatureSettingAdmin(admin.ModelAdmin):
-    list_display = ("id", "start_all_classes", "start_chat", "start_send_to_mentor", "updated_at")
+    list_display = ("id", "start_all_classes", "start_chat", "start_send_to_mentor", "snow_effect", "updated_at")
 
 @admin.register(Subscription)
 class SubscriptionAdmin(admin.ModelAdmin):

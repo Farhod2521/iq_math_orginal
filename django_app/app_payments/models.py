@@ -38,6 +38,8 @@ class TariffFeatureSetting(models.Model):
     )
     start_chat = models.BooleanField(default=True, verbose_name="Start: chat ko'rinsin")
     start_send_to_mentor = models.BooleanField(default=False, verbose_name="Start: mentorga savol yuborish")
+    # "Effekt" bo'limi: mobil ilovada qor yog'ishi (barcha foydalanuvchilar uchun)
+    snow_effect = models.BooleanField(default=False, verbose_name="Mobil: qor effekti")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Oxirgi o'zgarish")
 
     @classmethod

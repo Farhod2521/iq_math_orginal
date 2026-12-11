@@ -7,7 +7,7 @@ from .views import (
 )
 from .VIEW.subscriptionplancrud import SubscriptionPlanCRUDAPIView, SubscriptionCategoryCRUDAPIView, SubscriptionBenefitCRUDAPIView
 from .VIEW.subscription_setting_crud import SubscriptionSettingCRUDAPIView
-from .VIEW.tariff_feature_setting import TariffFeatureSettingAPIView
+from .VIEW.tariff_feature_setting import TariffFeatureSettingAPIView, AppEffectsAPIView
 from .VIEW.subscription_crud import SubscriptionCRUDAPIView, MySubscriptionAPIView
 urlpatterns = [
     path("payment-callback/", PaymentCallbackAPIView.as_view(), name="payment-callback"),
@@ -38,6 +38,7 @@ urlpatterns = [
     path("superadmin/subscription-setting/<int:pk>/", SubscriptionSettingCRUDAPIView.as_view()),
     # Mentor "Boshqaruv" — Start tarifi imkoniyatlari (GET, PATCH)
     path("superadmin/tariff-features/", TariffFeatureSettingAPIView.as_view()),
+    path("app-effects/", AppEffectsAPIView.as_view()),
 
     # Subscription CRUD (superadmin/admin)
     path("superadmin/subscriptions/", SubscriptionCRUDAPIView.as_view()),
