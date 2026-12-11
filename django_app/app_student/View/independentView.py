@@ -32,6 +32,17 @@ class TopicHelpRequestCreateView(CreateAPIView):
     def create(self, request, *args, **kwargs):
         user = request.user
 
+        # Mentorga yuborish: Start Pro'da doim ochiq; oddiy Start'da — mentor "Boshqaruv"da yoqqan bo'lsa
+        student_profile = getattr(user, "student_profile", None)
+        if student_profile is not None:
+            from django_app.app_student.demo_access import student_is_pro
+            from django_app.app_payments.models import TariffFeatureSetting
+            if not student_is_pro(student_profile) and not TariffFeatureSetting.get_solo().start_send_to_mentor:
+                return Response(
+                    {"error": "Mentorga savol yuborish sizning tarifingizda mavjud emas"},
+                    status=403
+                )
+
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         instance = serializer.save()

@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.utils import timezone
 from django.conf import settings
-from .models import Payment, Subscription, SubscriptionSetting, SubscriptionPlan
+from .models import Payment, Subscription, SubscriptionSetting, SubscriptionPlan, TariffFeatureSetting
 from django_app.app_management.models import  Coupon_Tutor_Student, CouponUsage_Tutor_Student, ReferralAndCouponSettings
 from datetime import timedelta
 import hashlib
@@ -802,6 +802,15 @@ class SubscriptionTrialDaysAPIView(APIView):
             "is_pro": default_tariff == SubscriptionSetting.TARIFF_START_PRO,
         }
 
+        # Start tarifida ochiq imkoniyatlar — mentor "Boshqaruv" sahifasidan; Start Pro'da hammasi ochiq
+        is_pro = tariff_info["is_pro"] if tariff_info else trial_tariff["is_pro"]
+        feature_setting = TariffFeatureSetting.get_solo()
+        features = {
+            "all_classes": is_pro or feature_setting.start_all_classes,
+            "chat": is_pro or feature_setting.start_chat,
+            "send_to_mentor": is_pro or feature_setting.start_send_to_mentor,
+        }
+
         return Response(
             {
                 "days_until_next_payment": remaining_days,
@@ -813,6 +822,8 @@ class SubscriptionTrialDaysAPIView(APIView):
                 "current_plan": current_plan_info,  # 🆕 tarif haqida ma'lumot
                 # Joriy tarif (Start / Start Pro); to'lov qilinmagan (sinov) bo'lsa — null
                 "tariff": tariff_info,
+                # Amaldagi imkoniyatlar: all_classes, chat, send_to_mentor (true — ochiq)
+                "features": features,
             },
             status=status.HTTP_200_OK
         )

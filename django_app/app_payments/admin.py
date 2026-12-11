@@ -1,5 +1,5 @@
 ﻿from django.contrib import admin
-from .models import SubscriptionSetting, Subscription, Payment, SubscriptionPlan, SubscriptionCategory, SubscriptionBenefit
+from .models import SubscriptionSetting, TariffFeatureSetting, Subscription, Payment, SubscriptionPlan, SubscriptionCategory, SubscriptionBenefit
 from modeltranslation.admin import TranslationAdmin
 
 
@@ -22,6 +22,10 @@ class SubscriptionSettingAdmin(admin.ModelAdmin):
     list_display = ("id", "free_trial_days", "default_tariff")
     list_display_links = ("id",)  # bu yerda id ni link qilib belgilaymiz
     list_editable = ("free_trial_days", "default_tariff")
+
+@admin.register(TariffFeatureSetting)
+class TariffFeatureSettingAdmin(admin.ModelAdmin):
+    list_display = ("id", "start_all_classes", "start_chat", "start_send_to_mentor", "updated_at")
 
 @admin.register(Subscription)
 class SubscriptionAdmin(admin.ModelAdmin):

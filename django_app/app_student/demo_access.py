@@ -50,12 +50,16 @@ def student_is_pro(student):
 
 def start_subject_id(student, is_pro=None):
     """Oddiy Start tarifida ochiq yagona fan — o'quvchi tanlagan fan (Student.class_name).
-    Start Pro bo'lsa yoki fan tanlanmagan bo'lsa — None (cheklov yo'q)."""
+    Start Pro bo'lsa, mentor "Boshqaruv"da "Barcha sinflar ko'rinsin"ni yoqqan bo'lsa
+    yoki fan tanlanmagan bo'lsa — None (cheklov yo'q)."""
     if student is None:
         return None
     if is_pro is None:
         is_pro = student_is_pro(student)
     if is_pro:
+        return None
+    from django_app.app_payments.models import TariffFeatureSetting
+    if TariffFeatureSetting.get_solo().start_all_classes:
         return None
     return student.class_name_id
 

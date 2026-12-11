@@ -27,6 +27,32 @@ class SubscriptionSetting(models.Model):
         verbose_name_plural = "Obuna sozlamalari"
 
 
+class TariffFeatureSetting(models.Model):
+    """Mentor "Boshqaruv" sahifasidagi tugmalar — oddiy Start tarifida qaysi imkoniyatlar ochiq.
+    Start Pro'da hammasi doim ochiq. Yagona yozuv (get_solo). Default qiymatlar avvalgi holat bilan bir xil."""
+
+    start_all_classes = models.BooleanField(
+        default=False,
+        verbose_name="Start: barcha sinflar ko'rinsin",
+        help_text="O'chirilgan bo'lsa — faqat o'quvchi tanlagan sinf ochiq",
+    )
+    start_chat = models.BooleanField(default=True, verbose_name="Start: chat ko'rinsin")
+    start_send_to_mentor = models.BooleanField(default=False, verbose_name="Start: mentorga savol yuborish")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Oxirgi o'zgarish")
+
+    @classmethod
+    def get_solo(cls):
+        """Yozuv bo'lmasa — saqlanmagan default obyekt (o'qish uchun)."""
+        return cls.objects.order_by("id").first() or cls()
+
+    def __str__(self):
+        return "Tarif imkoniyatlari"
+
+    class Meta:
+        verbose_name = "Tarif imkoniyatlari (Boshqaruv)"
+        verbose_name_plural = "Tarif imkoniyatlari (Boshqaruv)"
+
+
 
 class Subscription(models.Model):
     student = models.OneToOneField(Student, on_delete=models.CASCADE, related_name='subscription')

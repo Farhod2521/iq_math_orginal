@@ -18,6 +18,15 @@ class UnsolvedQuestionCreateView(APIView):
         except AttributeError:
             return Response({"error": "Siz student emassiz"}, status=status.HTTP_403_FORBIDDEN)
 
+        # Mentorga yuborish: Start Pro'da doim ochiq; oddiy Start'da — mentor "Boshqaruv"da yoqqan bo'lsa
+        from django_app.app_student.demo_access import student_is_pro
+        from django_app.app_payments.models import TariffFeatureSetting
+        if not student_is_pro(student) and not TariffFeatureSetting.get_solo().start_send_to_mentor:
+            return Response(
+                {"error": "Mentorga savol yuborish sizning tarifingizda mavjud emas"},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
         try:
             question = Question.objects.get(id=question_id)
         except Question.DoesNotExist:
