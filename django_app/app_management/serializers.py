@@ -15,6 +15,22 @@ class AndroidVersionSerializer(serializers.ModelSerializer):
             "ios_force_update",
         ]
 
+    # Versiya raqami faqat "1.2.0" ko'rinishida bo'lsin (build raqamisiz)
+    def _validate_version(self, value):
+        import re
+        value = (value or "").strip()
+        if not re.fullmatch(r"\d+(\.\d+){0,3}", value):
+            raise serializers.ValidationError(
+                "Versiya 1.2.0 ko'rinishida bo'lishi kerak"
+            )
+        return value
+
+    def validate_android_latest_version(self, value):
+        return self._validate_version(value)
+
+    def validate_ios_latest_version(self, value):
+        return self._validate_version(value)
+
 class SystemSettingsSerializer(serializers.ModelSerializer):
     about = serializers.CharField(required=False, allow_blank=True, write_only=True)
     about_uz = serializers.CharField(required=False, allow_blank=True)
