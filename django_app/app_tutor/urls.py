@@ -15,6 +15,7 @@ from .invitation_views import (
     StudentInvitationRespondAPIView
 )
 from .ratings_views import TutorRatingAPIView
+from .mentor_views import MentorTutorGroupsAPIView, MentorTutorGroupDetailAPIView
 from .results_views import (
     TutorStudentsResultsAPIView, TutorStudentResultDetailAPIView,
     TutorGroupResultsAPIView, TutorResultsOverviewAPIView, TutorResultsChartAPIView
@@ -41,6 +42,10 @@ urlpatterns = [
     path('tutor/groups/<int:pk>/', TutorGroupDetailAPIView.as_view(), name='tutor-group-detail'),
     path('tutor/groups/<int:pk>/students/', TutorGroupStudentsAPIView.as_view(), name='tutor-group-students'),
     path('tutor/groups/<int:pk>/results/', TutorGroupResultsAPIView.as_view(), name='tutor-group-results'),
+
+    # === Mentor: o'qituvchilar guruhlari (faqat ko'rish) ===
+    path('mentor/tutor-groups/', MentorTutorGroupsAPIView.as_view(), name='mentor-tutor-groups'),
+    path('mentor/tutor-groups/<int:pk>/', MentorTutorGroupDetailAPIView.as_view(), name='mentor-tutor-group-detail'),
 
     # === O'qituvchilar reytingi ===
     path('tutor/ratings/', TutorRatingAPIView.as_view(), name='tutor-ratings'),
