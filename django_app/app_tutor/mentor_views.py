@@ -89,7 +89,12 @@ class MentorTutorGroupsAPIView(APIView):
             'tutors_count': Tutor.objects.count(),
             'tutors_with_groups': Tutor.objects.filter(tutor_groups__isnull=False).distinct().count(),
             'groups_count': TutorGroup.objects.count(),
+            'active_groups_count': TutorGroup.objects.filter(is_active=True).count(),
             'students_in_groups': Student.objects.filter(tutor_groups__isnull=False).distinct().count(),
+            # Guruhga taklif qilingan, lekin hali javob bermagan o'quvchilar
+            'pending_students': TutorGroupInvitation.objects.filter(
+                status=TutorGroupInvitation.STATUS_PENDING
+            ).values('student_id').distinct().count(),
         }
 
         return Response({'summary': summary, 'tutors': data}, status=status.HTTP_200_OK)
