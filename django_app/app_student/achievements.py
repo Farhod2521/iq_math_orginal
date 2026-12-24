@@ -53,6 +53,17 @@ def streak_from_dates(dates):
     return streak
 
 
+# Medal darajasi (rasmdagi ramka rangi) — yutuq_script.py dagi kodlar bo'yicha
+TIER_BY_CODE = {
+    "topics_1": "bronze", "topics_10": "silver", "topics_50": "gold",
+    "correct_100": "bronze", "correct_500": "silver", "correct_2000": "gold",
+    "streak_3": "bronze", "streak_7": "silver", "streak_30": "gold",
+    "active30_15": "silver", "active30_25": "gold",
+    "mastery_50": "silver", "mastery_100": "gold",
+    "diagnostic_1": "bronze", "diagnostic_5": "silver",
+}
+
+
 def best_streak_from_dates(dates):
     """Butun tarix bo'yicha eng uzun ketma-ket faol kunlar (yutuq bir marta erishilsa yetadi)."""
     best = run = 0
@@ -177,6 +188,8 @@ def achievement_payload(achievement, request=None):
         "description_ru": achievement.description_ru,
         "image": image,
         "code": achievement.code,
+        "tier": TIER_BY_CODE.get(achievement.code),
+        "order": achievement.order,
         "condition_type": achievement.condition_type,
         "threshold": achievement.threshold,
     }
@@ -188,16 +201,17 @@ def student_achievements(student, request=None):
 
     metrics = compute_metrics(student)
     check_achievements(student, metrics)
-    awarded = {
-        sa.achievement_id: sa.awarded_at
-        for sa in StudentAchievement.objects.filter(student=student)
-    }
+    awards = list(StudentAchievement.objects.filter(student=student))
+    awarded = {sa.achievement_id: sa.awarded_at for sa in awards}
+    unclaimed = {sa.achievement_id for sa in awards if sa.claimed_at is None}
     items = []
     for achievement in Achievement.objects.filter(is_active=True).select_related("subject"):
         value = metric_value(achievement, metrics)
         data = achievement_payload(achievement, request)
         data.update({
             "earned": achievement.id in awarded,
+            # O'quvchi hali "Yangi yutuq" oynasida ko'rmagan medal
+            "is_new": achievement.id in unclaimed,
             "awarded_at": awarded[achievement.id].isoformat() if achievement.id in awarded else None,
             "value": min(value, achievement.threshold),
             "progress": min(100, round(value * 100 / achievement.threshold)) if achievement.threshold else 100,
