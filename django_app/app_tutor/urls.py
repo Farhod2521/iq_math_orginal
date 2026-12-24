@@ -16,6 +16,7 @@ from .invitation_views import (
 )
 from .ratings_views import TutorRatingAPIView
 from .mentor_views import MentorTutorGroupsAPIView, MentorTutorGroupDetailAPIView
+from .student_overview_views import TutorStudentOverviewAPIView
 from .results_views import (
     TutorStudentsResultsAPIView, TutorStudentResultDetailAPIView,
     TutorGroupResultsAPIView, TutorResultsOverviewAPIView, TutorResultsChartAPIView
@@ -62,6 +63,7 @@ urlpatterns = [
     path('tutor/results/overview/', TutorResultsOverviewAPIView.as_view(), name='tutor-results-overview'),
     path('tutor/results/chart/', TutorResultsChartAPIView.as_view(), name='tutor-results-chart'),
     path('tutor/results/students/', TutorStudentsResultsAPIView.as_view(), name='tutor-results-students'),
+    path('tutor/students/<int:student_id>/overview/', TutorStudentOverviewAPIView.as_view(), name='tutor-student-overview'),
     path('tutor/results/students/<int:student_id>/', TutorStudentResultDetailAPIView.as_view(), name='tutor-results-student-detail'),
 
     # SuperAdmin — WithdrawalLimitSettings CRUD
