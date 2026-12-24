@@ -17,6 +17,7 @@ from django.utils import timezone
 logger = logging.getLogger(__name__)
 
 MASTERY_SCORE = 80  # mavzu o'zlashtirilgan hisoblanadigan ball
+HISTORY_DAYS = 3650  # yutuqlar uchun faollik tarixi (~10 yil, ya'ni butun tarix)
 
 
 def _local_date(value):
@@ -52,6 +53,28 @@ def streak_from_dates(dates):
     return streak
 
 
+def best_streak_from_dates(dates):
+    """Butun tarix bo'yicha eng uzun ketma-ket faol kunlar (yutuq bir marta erishilsa yetadi)."""
+    best = run = 0
+    previous = None
+    for day in sorted(dates):
+        run = run + 1 if previous is not None and day - previous == timedelta(days=1) else 1
+        best = max(best, run)
+        previous = day
+    return best
+
+
+def best_window_count(dates, window=30):
+    """Istalgan `window` kunlik oraliqdagi eng ko'p faol kunlar soni (tarix bo'yicha)."""
+    ordered = sorted(dates)
+    best = start = 0
+    for end, day in enumerate(ordered):
+        while day - ordered[start] >= timedelta(days=window):
+            start += 1
+        best = max(best, end - start + 1)
+    return best
+
+
 def _diagnostic_score(diag):
     try:
         return float(((diag.result or {}).get("result") or [{}])[0].get("score") or 0)
@@ -84,16 +107,16 @@ def subject_mastery_map(student):
 def compute_metrics(student):
     from .models import Diagnost_Student, StudentScore, StudentScoreLog, TopicProgress
 
-    dates = activity_dates(student)
-    month_ago = timezone.localdate() - timedelta(days=29)
+    # Yutuqlar tarix bo'yicha hisoblanadi: ilgari erishilgan natija ham hisobga olinadi
+    dates = activity_dates(student, days=HISTORY_DAYS)
     score = StudentScore.objects.filter(student=student).first()
     diagnostics = list(Diagnost_Student.objects.filter(student=student).only("result"))
 
     return {
         "topics_completed": TopicProgress.objects.filter(user=student, score__gte=MASTERY_SCORE).count(),
         "correct_answers": StudentScoreLog.objects.filter(student_score__student=student).count(),
-        "streak_days": streak_from_dates(dates),
-        "active_days_30": sum(1 for d in dates if d >= month_ago),
+        "streak_days": best_streak_from_dates(dates),
+        "active_days_30": best_window_count(dates, 30),
         "diagnostics_taken": len(diagnostics),
         "diagnostic_score": round(max((_diagnostic_score(d) for d in diagnostics), default=0)),
         "total_score": score.score if score else 0,
@@ -104,7 +127,11 @@ def compute_metrics(student):
 
 def metric_value(achievement, metrics):
     if achievement.condition_type == "subject_mastery":
-        return metrics["subject_mastery"].get(achievement.subject_id, 0) if achievement.subject_id else 0
+        mastery = metrics["subject_mastery"]
+        if achievement.subject_id:
+            return mastery.get(achievement.subject_id, 0)
+        # Fan tanlanmagan — o'quvchining eng yaxshi fani
+        return max(mastery.values(), default=0)
     return metrics.get(achievement.condition_type, 0) or 0
 
 
@@ -149,6 +176,7 @@ def achievement_payload(achievement, request=None):
         "description_uz": achievement.description_uz,
         "description_ru": achievement.description_ru,
         "image": image,
+        "code": achievement.code,
         "condition_type": achievement.condition_type,
         "threshold": achievement.threshold,
     }

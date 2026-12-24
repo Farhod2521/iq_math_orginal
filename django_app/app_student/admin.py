@@ -115,6 +115,7 @@ class AchievementAdmin(admin.ModelAdmin):
     search_fields = ("title_uz", "title_ru")
     fieldsets = (
         ("Ko'rinishi", {"fields": ("image", "badge_preview", "title_uz", "title_ru", "description_uz", "description_ru")}),
+        ("Mentor uchun", {"fields": ("mentor_description_uz", "mentor_description_ru", "code")}),
         ("Shart", {
             "fields": ("condition_type", "threshold", "subject"),
             "description": "Masalan: \"To'g'ri yechilgan savollar soni\" va Qiymat = 100 — 100 ta savolni to'g'ri yechgan o'quvchiga beriladi. "

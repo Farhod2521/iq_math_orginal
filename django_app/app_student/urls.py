@@ -8,6 +8,10 @@ from .views import (
 )
 from .View.parent_dashboard import ParentDashboardAPIView, ParentChildDeviceAPIView, ParentChildOverviewAPIView, ParentChildPaymentsAPIView, StudentMyPaymentsAPIView, StudentAchievementsAPIView
 from .View.teacher_student_overview import TeacherStudentOverviewAPIView
+from .View.achievement_rewards import (
+    StudentNewAchievementsAPIView, StudentClaimAchievementsAPIView,
+    MentorAchievementsAPIView, MentorAchievementStudentsAPIView,
+)
 from .View.app_diagnost import StudentDiagnostSubjectsAPIView, SubjectChaptersAPIView, ChapterTopicsAPIView, StudentDiagnosticHistoryAPIView, ParentStudentDiagnosticHistoryAPIView, \
     StudentDiagnostAttemptsAPIView, StudentDiagnostMistakesAPIView
 from .View.product_exchange import ProductExchangeView, ProductExchangeListView, ProductExchangeConfirmAPIView
@@ -72,6 +76,10 @@ urlpatterns = [
     path('my-payments/', StudentMyPaymentsAPIView.as_view(), name='student-my-payments'),
     path('parent/children/<int:student_id>/devices/<uuid:device_id>/', ParentChildDeviceAPIView.as_view(), name='parent-child-device'),
     path('achievements/', StudentAchievementsAPIView.as_view(), name='student-achievements'),
+    path('achievements/new/', StudentNewAchievementsAPIView.as_view(), name='student-achievements-new'),
+    path('achievements/claim/', StudentClaimAchievementsAPIView.as_view(), name='student-achievements-claim'),
+    path('mentor/achievements/', MentorAchievementsAPIView.as_view(), name='mentor-achievements'),
+    path('mentor/achievements/<int:pk>/students/', MentorAchievementStudentsAPIView.as_view(), name='mentor-achievement-students'),
     path('daily-reward/', DailyLoginRewardAPIView.as_view(), name='daily-reward'),
     path('daily-reward/claim/', DailyLoginRewardClaimAPIView.as_view(), name='daily-reward-claim'),
     path('my-gol-log/', MyGolLogAPIView.as_view(), name='my-gol-log'),

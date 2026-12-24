@@ -354,17 +354,25 @@ class Achievement(models.Model):
         ("correct_answers", "To'g'ri yechilgan savollar soni"),
         ("streak_days", "Ketma-ket faol kunlar (seriya)"),
         ("active_days_30", "So'nggi 30 kundagi faol kunlar soni"),
-        ("subject_mastery", "Tanlangan fan bo'yicha o'zlashtirish foizi"),
+        ("subject_mastery", "Fan bo'yicha o'zlashtirish foizi (fan tanlanmasa — eng yaxshi fan)"),
         ("diagnostics_taken", "Topshirilgan diagnostikalar soni"),
         ("diagnostic_score", "Diagnostikadagi eng yuqori natija (%)"),
         ("total_score", "To'plangan ballar"),
         ("total_coins", "To'plangan tangalar"),
     )
 
+    code = models.SlugField(
+        max_length=50, unique=True, null=True, blank=True, verbose_name="Kod",
+        help_text="Skript orqali yaratilgan yutuqlarni aniqlash uchun (masalan: topics_1). Admin uchun shart emas.",
+    )
+    # O'quvchi ko'radigan qism: qisqa nom va bir jumlalik izoh
     title_uz = models.CharField(max_length=120, verbose_name="Nomi (uz)")
     title_ru = models.CharField(max_length=120, verbose_name="Nomi (ru)")
     description_uz = models.CharField(max_length=255, blank=True, default="", verbose_name="Tavsif (uz)")
     description_ru = models.CharField(max_length=255, blank=True, default="", verbose_name="Tavsif (ru)")
+    # Mentor (o'qituvchi) ko'radigan qism: yutuq nima uchun va qanday hisoblanib berilishi
+    mentor_description_uz = models.TextField(blank=True, default="", verbose_name="Mentor uchun izoh (uz)")
+    mentor_description_ru = models.TextField(blank=True, default="", verbose_name="Mentor uchun izoh (ru)")
     image = models.ImageField(upload_to="achievements/", verbose_name="Rasm (badge)")
     condition_type = models.CharField(max_length=30, choices=CONDITION_TYPES, verbose_name="Shart turi")
     threshold = models.PositiveIntegerField(
@@ -378,7 +386,7 @@ class Achievement(models.Model):
         null=True,
         blank=True,
         verbose_name="Fan",
-        help_text="Faqat \"fan bo'yicha o'zlashtirish\" sharti uchun.",
+        help_text="Faqat \"fan bo'yicha o'zlashtirish\" sharti uchun. Bo'sh qolsa — o'quvchining eng yaxshi fani olinadi.",
     )
     order = models.PositiveIntegerField(default=0, verbose_name="Tartib")
     is_active = models.BooleanField(default=True, verbose_name="Faol")
@@ -397,8 +405,6 @@ class Achievement(models.Model):
     def clean(self):
         from django.core.exceptions import ValidationError
 
-        if self.condition_type == "subject_mastery" and not self.subject_id:
-            raise ValidationError({"subject": "Bu shart uchun fanni tanlang."})
         if self.condition_type in self.PERCENT_CONDITIONS and self.threshold > 100:
             raise ValidationError({"threshold": "Foizli shart uchun qiymat 0–100 oralig'ida bo'lishi kerak."})
         if self.threshold < 1:
@@ -409,6 +415,8 @@ class StudentAchievement(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="achievements", verbose_name="O'quvchi")
     achievement = models.ForeignKey(Achievement, on_delete=models.CASCADE, related_name="awards", verbose_name="Yutuq")
     awarded_at = models.DateTimeField(auto_now_add=True, verbose_name="Olingan vaqti")
+    # O'quvchi oynada "Yutuqni olish" ni bosgan vaqt. Bo'sh bo'lsa — keyingi kirishda oyna chiqadi
+    claimed_at = models.DateTimeField(null=True, blank=True, verbose_name="O'quvchi ko'rib olgan vaqti")
 
     class Meta:
         verbose_name = "O'quvchi yutug'i"
