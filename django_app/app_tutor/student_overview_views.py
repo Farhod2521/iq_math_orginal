@@ -364,8 +364,11 @@ class TutorStudentOverviewAPIView(APIView):
             "image": _file_url(request, a.image),
             "unlocked": a.id in earned,
             "awarded_at": _fmt_dt(earned.get(a.id), "%d.%m.%Y"),
+            "awarded_iso": earned[a.id].isoformat() if a.id in earned else None,
+            "condition_type": a.condition_type,
         } for a in achievement_qs]
-        achievements.sort(key=lambda a: not a["unlocked"])
+        # Avval olinganlar (eng yangisi birinchi), keyin olinmaganlar
+        achievements.sort(key=lambda a: (not a["unlocked"], -(earned[a["id"]].timestamp() if a["unlocked"] else 0)))
 
         # ================= Murojaatlar =================
         reports = [{
