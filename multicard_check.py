@@ -3,7 +3,7 @@ Multicard token so'rovini tekshirish (serverda ishlatiladi):
 
     python multicard_check.py
 
-Backend bilan bir xil ID/secret ishlatiladi (django_app/app_payments/utils.py).
+Backend bilan bir xil ID/secret ishlatiladi (.env: MULTICARD_APPLICATION_ID, MULTICARD_SECRET).
 Bazaga tegmaydi, to'lov yaratmaydi. Secret va token ekranga chiqarilmaydi —
 natijani Multicard'ga bemalol yuborish mumkin.
 """
@@ -11,13 +11,16 @@ import re
 from datetime import datetime, timezone
 
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()  # utils.py import qilinishidan oldin bo'lishi shart
 
 from django_app.app_payments.utils import APPLICATION_ID, MULTICARD_AUTH_URL, SECRET_KEY
 
 
 def hide(text):
     text = re.sub(r'("token"\s*:\s*")[^"]+', r"\1***", text)
-    return text.replace(SECRET_KEY, "***")
+    return text.replace(SECRET_KEY, "***") if SECRET_KEY else text
 
 
 def server_ip():
@@ -28,6 +31,9 @@ def server_ip():
 
 
 def main():
+    if not APPLICATION_ID or not SECRET_KEY:
+        print(".env da MULTICARD_APPLICATION_ID yoki MULTICARD_SECRET yo'q")
+        return
     print("Time (UTC):    ", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"))
     print("Server IP:     ", server_ip())
     print("Request:        POST", MULTICARD_AUTH_URL)

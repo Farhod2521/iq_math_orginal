@@ -988,6 +988,10 @@ class BookPaymentCallbackAPIView(APIView):
             invoice_uuid  = data.get("invoice_uuid")
             billing_id    = data.get("billing_id")
 
+            # Secret bo'sh bo'lsa imzoni istalgan odam yasay oladi — shuning uchun qabul qilinmaydi
+            if not MULTICARD_SECRET_KEY:
+                logger.error("❌ .env da MULTICARD_SECRET yo'q — callback rad etildi")
+                return Response({"error": "Payment is not configured"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
             expected_sign = self.generate_sign(store_id, invoice_id, amount, MULTICARD_SECRET_KEY)
             if received_sign != expected_sign:
                 logger.error(f"❌ Book callback invalid signature. Expected: {expected_sign}, got: {received_sign}")

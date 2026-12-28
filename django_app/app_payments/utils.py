@@ -1,31 +1,26 @@
 # utils.py
 
+import os
+
 import requests
 from datetime import timedelta
 from django.conf import settings
 from django.utils import timezone
 
 MULTICARD_AUTH_URL = "https://mesh.multicard.uz/auth"
-APPLICATION_ID = "raqamli_iqtisodiyot_va_agrotexnologiyalar_universiteti"
-SECRET_KEY = "b7lydo1mu8abay9x"
+# ID va secret kodda saqlanmaydi — serverdagi .env fayldan o'qiladi
+APPLICATION_ID = os.getenv("MULTICARD_APPLICATION_ID", "").strip()
+SECRET_KEY = os.getenv("MULTICARD_SECRET", "").strip()
 
 # Multicard umumiy sozlamalari — obuna ham, kitob to'lovi ham shu qiymatlardan foydalanadi.
 MULTICARD_BASE_URL = "https://mesh.multicard.uz"
 MULTICARD_STORE_ID = 1915
 
 
-# MULTICARD_AUTH_URL = "https://mesh.multicard.uz/auth"
-# APPLICATION_ID = "udea"
-# SECRET_KEY = "n4eci720czqjlo2t"
-
-
-########### TESTIVIY ########################
-# MULTICARD_AUTH_URL = "https://dev-mesh.multicard.uz/auth"
-# APPLICATION_ID = "rhmt_test"
-# SECRET_KEY = "Pw18axeBFo8V7NamKHXX"
-
 
 def get_multicard_token():
+    if not APPLICATION_ID or not SECRET_KEY:
+        raise Exception(".env da MULTICARD_APPLICATION_ID yoki MULTICARD_SECRET yo'q")
     response = requests.post(MULTICARD_AUTH_URL, json={
         "application_id": APPLICATION_ID,
         "secret": SECRET_KEY

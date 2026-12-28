@@ -10,7 +10,7 @@ from datetime import timedelta
 import hashlib
 from .utils import (
     get_multicard_token, expire_pending_payments, plan_base_price, coupon_discount_amount,
-    normalize_payment_system,
+    normalize_payment_system, SECRET_KEY as MULTICARD_SECRET_KEY,
 )
 from django_app.app_user.models import Student, User
 import requests
@@ -364,8 +364,11 @@ class PaymentCallbackAPIView(APIView):
             receipt_url = data.get("receipt_url")
 
             # 2. Signature tekshirish
-            SECRET_KEY = "b7lydo1mu8abay9x"
-            EXPECTED_SIGN = self.generate_sign(store_id, invoice_id, amount, SECRET_KEY)
+            # Secret bo'sh bo'lsa imzoni istalgan odam yasay oladi — shuning uchun qabul qilinmaydi
+            if not MULTICARD_SECRET_KEY:
+                logger.error("❌ .env da MULTICARD_SECRET yo'q — callback rad etildi")
+                return Response({"error": "Payment is not configured"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            EXPECTED_SIGN = self.generate_sign(store_id, invoice_id, amount, MULTICARD_SECRET_KEY)
 
             if received_sign != EXPECTED_SIGN:
                 logger.error(f"❌ Invalid signature. Expected: {EXPECTED_SIGN}, Received: {received_sign}")
@@ -676,7 +679,7 @@ class PaymentCallbackAPIView(APIView):
 #         sign = data.get("sign")
 
 #         # Sizning secret keyingiz
-#         SECRET_KEY = "b7lydo1mu8abay9x"
+#         SECRET_KEY = "***"
 #         EXPECTED_SIGN = self.generate_sign(store_id, invoice_id, amount, SECRET_KEY)
 
 #         # Imzo tekshirish
